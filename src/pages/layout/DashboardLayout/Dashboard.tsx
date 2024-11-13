@@ -13,7 +13,7 @@ import { Outlet } from "react-router-dom";
 import { mainListItems, secondaryListItems } from "./ListItems";
 import DarkModeIcon from "@mui/icons-material/DarkMode";
 import LightModeIcon from "@mui/icons-material/LightMode";
-import TravelExploreIcon from '@mui/icons-material/TravelExplore';
+import TravelExploreIcon from "@mui/icons-material/TravelExplore";
 import { useTheme } from "../../../hooks/useTheme";
 import { Card, Typography } from "@mui/material";
 import StoreIcon from "@mui/icons-material/Store";
@@ -25,14 +25,11 @@ import {
 } from "@mui/icons-material";
 import Footer from "../../../components/CopyRight";
 import MeanuList from "./MenuList";
-import PerfectScrollbar from 'react-perfect-scrollbar'
-
+import PerfectScrollbar from "react-perfect-scrollbar";
 
 interface AppBarProps extends MuiAppBarProps {
   open?: boolean;
 }
-
-
 
 const drawerWidth = 240;
 
@@ -40,7 +37,8 @@ const AppBar = styled(MuiAppBar, {
   shouldForwardProp: (prop) => prop !== "open",
 })<AppBarProps>(({ theme, open }) => ({
   zIndex: theme.zIndex.drawer + 1,
-  backgroundColor: theme.palette.mode === "dark" ? theme.palette.primary.dark : "white",
+  backgroundColor:
+    theme.palette.mode === "dark" ? theme.palette.primary.dark : "white",
   color: theme.palette.mode === "dark" ? "white" : "#1c4b7a",
   transition: theme.transitions.create(["width", "margin"], {
     easing: theme.transitions.easing.sharp,
@@ -89,10 +87,14 @@ function DashboardContent() {
   const toggleDrawer = () => {
     setOpen(!open);
   };
-    const [showMarketSubcategories, setShowMarketSubcategories] = React.useState(false);
-    const [showUsersSubcategories, setShowUsersSubcategories] = React.useState(false);
-    const [showReportsSubcategories, setShowReportsSubcategories] = React.useState(false);
-
+  const [showMarketSubcategories, setShowMarketSubcategories] =
+    React.useState(false);
+  const [showUsersSubcategories, setShowUsersSubcategories] =
+    React.useState(false);
+  const [showReportsSubcategories, setShowReportsSubcategories] =
+    React.useState(false);
+  const [showTreatmentSubcategories, setShowTreatmentSubcategories] =
+    React.useState(false);
 
   return (
     <Box sx={{ display: "flex" }}>
@@ -178,7 +180,9 @@ function DashboardContent() {
             showUsersSubcategories,
             setShowUsersSubcategories,
             showReportsSubcategories,
-            setShowReportsSubcategories
+            setShowReportsSubcategories,
+            showTreatmentSubcategories,
+            setShowTreatmentSubcategories
           )}
         </List>
         <Divider sx={{ mt: 2 }} />

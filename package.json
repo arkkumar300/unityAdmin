@@ -8,7 +8,7 @@
   "description": "Unity Aqua Admin Panel",
   "engines": {
     "node": "18.12.1",
-    "npm": "8.19.2"
+    "npm": "9.9.3"
   },
   "scripts": {
     "start": "vite",

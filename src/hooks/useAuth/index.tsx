@@ -15,14 +15,23 @@ export const AuthProvider = ({ children }: any) => {
     dispatch({ type: "LOGIN_REQUEST" });
     try {
       const response = await login(data);
-      console.log(" Login Response  ", response);
-      dispatch({ type: "LOGIN_SUCCESS", payload: response });
-      const { name } = response?.result?.user;
-      console.log(name, response, response?.result?.authToken);
-      localStorage.setItem("token", response?.result?.authToken);
-      localStorage.setItem("user", response?.result?.user);
-      navigate("/app/dashboard");
-      showNotification("Welcome " + name, "info");
+      if (response) {
+        console.log(" Login Response  ", response);
+        dispatch({ type: "LOGIN_SUCCESS", payload: response });
+        const { name } = response?.result?.user;
+        console.log(name, response, response?.result?.authToken);
+        localStorage.setItem("token", response?.result?.authToken);
+        localStorage.setItem("user", response?.result?.user);
+        navigate("/app/dashboard");
+        showNotification("Welcome " + name, "info");
+      } else {
+        dispatch({ type: "LOGOUT_SUCCESS", payload: "" });
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+
+        // localStorage.removeItem('org');
+        navigate("/auth/login");
+      }
     } catch (error: any) {
       dispatch({ type: "LOGIN_FAILURE", payload: error });
       showNotification("Invalid phone or pin", "error");

@@ -1,37 +1,37 @@
-import * as React from 'react';
-import ListItemButton from '@mui/material/ListItemButton';
-import ListItemIcon from '@mui/material/ListItemIcon';
-import ListItemText from '@mui/material/ListItemText';
-import ListSubheader from '@mui/material/ListSubheader';
-import DashbordIcon from '@mui/icons-material/Dashboard';
-import InventoryIcon from '@mui/icons-material/Inventory';
-import AddShoppingCartIcon from '@mui/icons-material/AddShoppingCart';
-import PointOfSaleIcon from '@mui/icons-material/PointOfSale';
-import GroupIcon from '@mui/icons-material/Group';
-import DiscountIcon from '@mui/icons-material/Discount';
-import CategoryIcon from '@mui/icons-material/Category';
-import AssessmentIcon from '@mui/icons-material/Assessment';
-import TravelExploreIcon from '@mui/icons-material/TravelExplore';
-import { NavLink } from 'react-router-dom';
+import * as React from "react";
+import ListItemButton from "@mui/material/ListItemButton";
+import ListItemIcon from "@mui/material/ListItemIcon";
+import ListItemText from "@mui/material/ListItemText";
+import ListSubheader from "@mui/material/ListSubheader";
+import DashbordIcon from "@mui/icons-material/Dashboard";
+import InventoryIcon from "@mui/icons-material/Inventory";
+import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart";
+import PointOfSaleIcon from "@mui/icons-material/PointOfSale";
+import GroupIcon from "@mui/icons-material/Group";
+import DiscountIcon from "@mui/icons-material/Discount";
+import CategoryIcon from "@mui/icons-material/Category";
+import AssessmentIcon from "@mui/icons-material/Assessment";
+import TravelExploreIcon from "@mui/icons-material/TravelExplore";
+import { NavLink } from "react-router-dom";
 import { listItemClasses } from "@mui/material/ListItem";
 import List from "@mui/material/List";
 import { Typography, colors } from "@mui/material";
-import NewspaperIcon from '@mui/icons-material/Newspaper';
-import MenuBookIcon from '@mui/icons-material/MenuBook';
-import OndemandVideoIcon from '@mui/icons-material/OndemandVideo';
-import ForumIcon from '@mui/icons-material/Forum';
-import PeopleIcon from '@mui/icons-material/People';
-import TopicIcon from '@mui/icons-material/Topic';
-import HealingIcon from '@mui/icons-material/Healing';
-import StorefrontIcon from '@mui/icons-material/Storefront';
+import NewspaperIcon from "@mui/icons-material/Newspaper";
+import MenuBookIcon from "@mui/icons-material/MenuBook";
+import OndemandVideoIcon from "@mui/icons-material/OndemandVideo";
+import ForumIcon from "@mui/icons-material/Forum";
+import PeopleIcon from "@mui/icons-material/People";
+import TopicIcon from "@mui/icons-material/Topic";
+import HealingIcon from "@mui/icons-material/Healing";
+import StorefrontIcon from "@mui/icons-material/Storefront";
 import AgricultureIcon from "@mui/icons-material/Agriculture";
 import PhishingIcon from "@mui/icons-material/Phishing";
 import SailingIcon from "@mui/icons-material/Sailing";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
-import  {useState } from 'react';
+import { useState } from "react";
 import PendingIcon from "@mui/icons-material/Pending";
-import CheckBoxIcon from '@mui/icons-material/CheckBox';
+import CheckBoxIcon from "@mui/icons-material/CheckBox";
 // import AssessmentIcon from "@mui/icons-material/Assessment";
 
 const listAdminItems = [
@@ -64,6 +64,18 @@ const listAdminItems = [
     name: "Treatment",
     icon: <HealingIcon />,
     path: "/app/treatments",
+    subcategories: [
+      {
+        name: "Pending",
+        icon: <PendingIcon />,
+        path: "/app/treatments?status=1",
+      },
+      {
+        name: "Approved",
+        icon: <CheckBoxIcon />,
+        path: "/app/treatments?status=2",
+      },
+    ],
   },
   {
     name: "Market",
@@ -127,8 +139,16 @@ type ShowMarketSubcategories = boolean;
 type SetShowMarketSubcategories = React.Dispatch<React.SetStateAction<boolean>>;
 type ShowUsersSubcategories = boolean;
 type SetShowUsersSubcategories = React.Dispatch<React.SetStateAction<boolean>>;
+type SetShowTreatmentSubcategories = React.Dispatch<
+  React.SetStateAction<boolean>
+>;
+
+type ShowTreatmentSubcategories = boolean;
+
 type ShowReportsSubcategories = boolean;
-type SetShowReportsSubcategories = React.Dispatch<React.SetStateAction<boolean>>;
+type SetShowReportsSubcategories = React.Dispatch<
+  React.SetStateAction<boolean>
+>;
 
 export const mainListItems = (
   showMarketSubcategories: ShowMarketSubcategories,
@@ -137,6 +157,8 @@ export const mainListItems = (
   setShowUsersSubcategories: SetShowUsersSubcategories,
   showReportsSubcategories: ShowReportsSubcategories,
   setShowReportsSubcategories: SetShowReportsSubcategories,
+  showTreatmentSubcategories: ShowTreatmentSubcategories,
+  setShowTreatmentSubcategories: SetShowTreatmentSubcategories
 ) => {
   return (
     <React.Fragment>
@@ -156,6 +178,7 @@ export const mainListItems = (
           <React.Fragment key={index}>
             {item.name === "Market" ||
             item.name === "Users" ||
+            item.name === "Treatment" ||
             item.name === "Reports" ? (
               <ListItemButton
                 onClick={() => {
@@ -167,6 +190,10 @@ export const mainListItems = (
                   } else if (item.name === "Reports") {
                     console.log("Reports Clicked ", showReportsSubcategories);
                     setShowReportsSubcategories(!showReportsSubcategories);
+                  } else if (item.name === "Treatment") {
+                    console.log("teement Clicked ", showTreatmentSubcategories);
+
+                    setShowTreatmentSubcategories(!showTreatmentSubcategories);
                   }
                 }}
               >
@@ -179,6 +206,14 @@ export const mainListItems = (
                     <ExpandMoreIcon />
                   )
                 ) : null}
+                {item.name === "Treatment" ? (
+                  showTreatmentSubcategories ? (
+                    <ExpandLessIcon />
+                  ) : (
+                    <ExpandMoreIcon />
+                  )
+                ) : null}
+
                 {item.name === "Users" ? (
                   showUsersSubcategories ? (
                     <ExpandLessIcon />
@@ -225,8 +260,26 @@ export const mainListItems = (
                   ))}
                 </List>
               )}
+
             {item?.name === "Reports" &&
               showReportsSubcategories &&
+              item?.subcategories && (
+                <List>
+                  {item?.subcategories.map((subcategory, subIndex) => (
+                    <ListItemButton
+                      key={subIndex}
+                      component={NavLink}
+                      to={subcategory?.path}
+                      sx={{ paddingLeft: "30px" }} // Indent subcategories
+                    >
+                      <ListItemIcon>{subcategory?.icon}</ListItemIcon>
+                      <ListItemText primary={subcategory?.name} />
+                    </ListItemButton>
+                  ))}
+                </List>
+              )}
+            {item?.name === "Treatment" &&
+              showTreatmentSubcategories &&
               item?.subcategories && (
                 <List>
                   {item?.subcategories.map((subcategory, subIndex) => (
@@ -265,13 +318,10 @@ export const mainListItems = (
     </React.Fragment>
   );
 };
-;
-
-
 //Secondary Nav Items
 export const secondaryListItems = (
-    <React.Fragment>
-        {/* <ListSubheader inset sx={{ fontFamily: 'Montserrat' }}>
+  <React.Fragment>
+    {/* <ListSubheader inset sx={{ fontFamily: 'Montserrat' }}>
             Reports
         </ListSubheader>
         <List sx={{
@@ -289,6 +339,5 @@ export const secondaryListItems = (
                     <ListItemText primary={item.name.toUpperCase()} />
                 </ListItemButton>))}
         </List> */}
-    </React.Fragment>
+  </React.Fragment>
 );
-
