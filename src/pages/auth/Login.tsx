@@ -12,8 +12,7 @@ import PageView from "../../components/PageView";
 import { useAuth } from "../../hooks/useAuth";
 import { Formik } from "formik";
 import * as Yup from "yup";
-// import { ThreeDots } from "react-loader-spinner";
-import ThreeDots from "react-loader-spinner";
+import { ThreeDots } from "react-loader-spinner";
 
 const Login = () => {
   const { loginAction } = useAuth();
