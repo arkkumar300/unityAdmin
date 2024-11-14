@@ -34,7 +34,8 @@ const MainCard: React.FC<any> = forwardRef(
     return (
       <Card
         // component="div"
-        component={"div"}
+            component={"div"}
+            
         // ref={ref}
         {...others}
         sx={{
