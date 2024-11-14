@@ -57,7 +57,6 @@ import ReportsDetail from "../pages/reports/CategoryDetail";
 
 const RoutesComponent = () => {
   return (
-    // <BrowserRouter>
     <Routes>
       <Route path="/auth" element={<MainLayout />}>
         <Route path="login" element={<SignIn />} />
@@ -114,7 +113,6 @@ const RoutesComponent = () => {
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
-    // </BrowserRouter>
   );
 };
 
