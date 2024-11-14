@@ -71,7 +71,7 @@ const StokeAlert = () => {
                         </Typography>
                         <Chip
                           variant="outlined"
-                          color="info"
+                          // color="info"
                           size="sm"
                         >
                           Stock Alert: {item.stockAlert}
