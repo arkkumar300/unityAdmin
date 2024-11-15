@@ -6,11 +6,5 @@
       "config": { "installCommand": "npm install --legacy-peer-deps" }
     }
   ],
-
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ]
+  "routes": [{ "src": "/(.*)", "dest": "/index.html" }]
 }
