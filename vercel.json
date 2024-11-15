@@ -5,20 +5,7 @@
       "use": "@vercel/node",
       "config": { "installCommand": "npm install --legacy-peer-deps" }
     }
-  ],
-  "routes": [
-    { "src": "/auth", "dest": "/" },
-    { "src": "/auth", "dest": "/" },
-    { "src": "login", "dest": "/" },
-    { "src": "register", "dest": "/" },
-    { "src": "/app/dashboard", "dest": "/" },
-    { "src": "/", "dest": "/" },
-    { "src": "/app", "dest": "/" },
-    { "src": "/dashboard", "dest": "/" },
-    { "src": "/news", "dest": "/" },
-    { "src": ":id", "dest": "/" },
-    { "src": "users", "dest": "/" },
-    { "src": "books", "dest": "/" },
-    { "src": "videos", "dest": "/" }
   ]
+
+  
 }
