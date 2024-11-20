@@ -1,41 +1,44 @@
 import { createContext, useContext } from "react";
 import { useQuery, useMutation, useQueryClient } from "react-query";
 import {
+  getSales,
+  createSale,
+  updateSale,
+  deleteSale,
   getAllReport,
-  createForum,
-  updateForum,
-  deleteForum,
-} from "../../api/reportsAp";
+  getReportByWeek,
+} from "../../api/salesApi";
 import { useNotification } from "../useNotification";
-import { useParams } from "react-router-dom";
 
-export const ReportContext = createContext({} as any);
+export const SalesContext = createContext({} as any);
 
-export const ReportProvider = ({ children }: any) => {
+export const SalesProvider = ({ children }: any) => {
   const queryClient = useQueryClient();
-
   const { showNotification } = useNotification();
 
-  const { data: reports, isLoading, error } = useQuery("reports", getAllReport);
+  const { data: sales, isLoading, error } = useQuery("sales", getSales);
 
-  const { mutate: createForumMutation } = useMutation(createForum, {
+  const { data: report } = useQuery("report", getAllReport);
+
+  const { data: reportByWeek } = useQuery("reportByWeek", getReportByWeek);
+
+  const { mutate: createSaleMutation } = useMutation(createSale, {
     onSuccess: () => {
-      queryClient.invalidateQueries("forums");
-      showNotification("Forum created successfully", "success");
+      queryClient.invalidateQueries("sales");
+      showNotification("Treatment Added successfully", "success");
     },
 
     onError: (error: any) => {
       showNotification(error.message, "error");
     },
   });
-  console.log(" Create Forum  Response daneiel - ");
-  console.log(" All Report  Response daneiel - ", reports);
-  const { mutate: updateForumMutation } = useMutation(
-    (data: any) => updateForum(data.id, data),
+
+  const { mutate: updateSaleMutation } = useMutation(
+    (data: any) => updateSale(data.id, data),
     {
       onSuccess: () => {
-        queryClient.invalidateQueries("forums");
-        showNotification("Forum updated successfully", "success");
+        queryClient.invalidateQueries("sales");
+        showNotification("Treatment Approved successfully", "success");
       },
 
       onError: (error: any) => {
@@ -44,10 +47,10 @@ export const ReportProvider = ({ children }: any) => {
     }
   );
 
-  const { mutate: deleteForumMutation } = useMutation(deleteForum, {
+  const { mutate: deleteSaleMutation } = useMutation(deleteSale, {
     onSuccess: () => {
-      queryClient.invalidateQueries("forums");
-      showNotification("Forum deleted successfully", "success");
+      queryClient.invalidateQueries("sales");
+      showNotification("Treatment deleted successfully", "success");
     },
 
     onError: (error: any) => {
@@ -56,17 +59,19 @@ export const ReportProvider = ({ children }: any) => {
   });
 
   const value = {
-    reports,
+    sales,
+    report,
     isLoading,
     error,
-    createForumMutation,
-    updateForumMutation,
-    deleteForumMutation,
+    reportByWeek,
+    createSaleMutation,
+    updateSaleMutation,
+    deleteSaleMutation,
   };
 
   return (
-    <ReportContext.Provider value={value}>{children}</ReportContext.Provider>
+    <SalesContext.Provider value={value}>{children}</SalesContext.Provider>
   );
 };
 
-export const useReport = () => useContext(ReportContext);
+export const useSalesReport = () => useContext(SalesContext);

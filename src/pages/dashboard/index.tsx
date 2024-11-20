@@ -109,7 +109,7 @@ import { useSales } from "../../hooks/useSales";
 // import PageView from "../../components/PageView";
 import LoadingComponent from "../../components/LoadingComponent";
 import { useCategory } from "../../hooks/useCategory";
-import { useReport } from "../../hooks/useReport";
+import { useSalesReport } from "../../hooks/useReport";
 
 import {
   Container,
@@ -178,10 +178,9 @@ export default function Dashboard() {
   const { products } = useProduct();
   const { customers } = useCustomer();
   const { report, reportByWeek, isLoading } = useSales();
-  const { reports } = useReport();
-
-  console.log(" Daniel These is there  danielmese", reports);
-
+  const { sales } = useSalesReport();
+  console.log("These is the code for  develping software ");
+  console.log(" Daniel These is there  danielmese", sales);
   // Simulated data - replace with actual API calls
   const [labsData, setLabsData] = useState<LabData[]>([
     { state: "Andhra Pradesh", active: 150, total: 200, inactive: 50 },
