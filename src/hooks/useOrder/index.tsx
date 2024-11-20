@@ -12,7 +12,6 @@ export const OrderProvider = ({ children }: any) => {
 
     const { data: orders, isLoading, error } = useQuery('orders', getOrders);
 
-    console.log(" Orders L =  ", orders);
 
     const { mutate: createOrderMutation } = useMutation(createOrder, {
         onSuccess: () => {
