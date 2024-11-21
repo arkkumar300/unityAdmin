@@ -98,7 +98,7 @@ export const getSales = async () => {
       "Content-Type": "application/json",
     },
   });
-  console.log(" Response Get Sales ", response?.data);
+  console.log("================= Response Get Sales dadn ", response?.data);
   return response.data;
 };
 

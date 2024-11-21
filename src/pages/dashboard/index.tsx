@@ -180,8 +180,25 @@ export default function Dashboard() {
   const { report, reportByWeek, isLoading } = useSales();
   const { sales } = useSalesReport();
   console.log("These is the code for  develping software ");
-  console.log(" Daniel These is there  danielmese", sales);
-  // Simulated data - replace with actual API calls
+
+  console.log("Customers - daniel", customers);
+  console.log(" Daniel These is there  danielmese");
+  const rows = customers?.result?.map((item: any) => {
+    return {
+      id: item?.id,
+      name: item?.name,
+      phoneNumber: item?.phoneNumber,
+      qualification: item?.qualification,
+      state: item?.state,
+      district: item?.district,
+      area: item?.area,
+      labName: item?.labName,
+      status: item?.status == "2" ? "Pending" : "Approved",
+      createdAt: item?.updatedAt,
+    };
+  });
+
+  console.log("These is the code for customer ", rows);
   const [labsData, setLabsData] = useState<LabData[]>([
     { state: "Andhra Pradesh", active: 150, total: 200, inactive: 50 },
     { state: "Karnataka", active: 120, total: 150, inactive: 30 },

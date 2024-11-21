@@ -7,7 +7,7 @@ import {
   deleteSale,
   getAllReport,
   getReportByWeek,
-} from "../../api/salesApi";
+} from "../../api/reportApi";
 import { useNotification } from "../useNotification";
 
 export const SalesContext = createContext({} as any);
