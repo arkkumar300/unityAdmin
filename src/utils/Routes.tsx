@@ -73,6 +73,8 @@ const RoutesComponent = () => {
           <Route path="users" element={<Outlet />}>
             <Route path="1" element={<CustomerList />} />
             <Route path="2" element={<CustomerList />} />
+            <Route path="3" element={<CustomerList />} />
+            <Route path="4" element={<CustomerList />} />
             <Route path="1/:id" element={<CustomerDetail />} />
             <Route path="2/:id" element={<CustomerDetail />} />
           </Route>

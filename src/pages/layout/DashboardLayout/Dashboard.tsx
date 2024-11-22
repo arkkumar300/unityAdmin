@@ -95,6 +95,8 @@ function DashboardContent() {
     React.useState(false);
   const [showTreatmentSubcategories, setShowTreatmentSubcategories] =
     React.useState(false);
+  const [showUsersStatusSubcategories, setShowUsersStatusSubcategories] =
+    React.useState(false);
 
   return (
     <Box sx={{ display: "flex" }}>
@@ -182,7 +184,9 @@ function DashboardContent() {
             showReportsSubcategories,
             setShowReportsSubcategories,
             showTreatmentSubcategories,
-            setShowTreatmentSubcategories
+            setShowTreatmentSubcategories,
+            showUsersStatusSubcategories,
+            setShowUsersStatusSubcategories
           )}
         </List>
         <Divider sx={{ mt: 2 }} />

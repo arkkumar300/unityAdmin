@@ -88,17 +88,16 @@
 import axios from "axios";
 
 const api = import.meta.env.VITE_API_URL;
-const url = `${api}treatment`;
+const url = `${api}`;
 
 const token = localStorage.getItem("token");
 
-export const getSales = async () => {
-  const response = await axios.get(`${url}/test/report/`, {
+export const getAllReportAdmin = async () => {
+  const response = await axios.get(`${url}test/complete/`, {
     headers: {
       "Content-Type": "application/json",
     },
   });
-  console.log("================= Response Get Sales dadn ", response?.data);
   return response.data;
 };
 

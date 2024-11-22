@@ -1,7 +1,7 @@
 import { createContext, useContext } from "react";
 import { useQuery, useMutation, useQueryClient } from "react-query";
 import {
-  getSales,
+  getAllReportAdmin,
   createSale,
   updateSale,
   deleteSale,
@@ -16,7 +16,11 @@ export const SalesProvider = ({ children }: any) => {
   const queryClient = useQueryClient();
   const { showNotification } = useNotification();
 
-  const { data: sales, isLoading, error } = useQuery("sales", getSales);
+  const {
+    data: sales,
+    isLoading,
+    error,
+  } = useQuery("sales", getAllReportAdmin);
 
   const { data: report } = useQuery("report", getAllReport);
 

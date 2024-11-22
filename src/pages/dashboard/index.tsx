@@ -142,6 +142,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
+import { is } from "date-fns/locale";
 
 interface LabData {
   state: string;
@@ -179,10 +180,9 @@ export default function Dashboard() {
   const { customers } = useCustomer();
   const { report, reportByWeek, isLoading } = useSales();
   const { sales } = useSalesReport();
-  console.log("These is the code for  develping software ");
+  console.log(" Sales - ", sales);
+  console.log("DATA", JSON.stringify(sales, null, 2));
 
-  console.log("Customers - daniel", customers);
-  console.log(" Daniel These is there  danielmese");
   const rows = customers?.result?.map((item: any) => {
     return {
       id: item?.id,
@@ -195,10 +195,32 @@ export default function Dashboard() {
       labName: item?.labName,
       status: item?.status == "2" ? "Pending" : "Approved",
       createdAt: item?.updatedAt,
+      isActive: item?.isActive,
     };
   });
+  var totalLab1 = 0;
+  var totalActive1 = 0;
+  var totalInactive1 = 0;
+  const summary = rows.reduce((acc: any, lab: any) => {
+    const { state, isActive } = lab;
 
-  console.log("These is the code for customer ", rows);
+    if (!acc[state]) {
+      acc[state] = { state, active: 0, inactive: 0, total: 0 };
+    }
+    totalLab1 += 1;
+    acc[state].total += 1;
+    if (isActive) {
+      totalActive1 += 1;
+      acc[state].active += 1;
+    } else {
+      totalInactive1 += 1;
+      acc[state].inactive += 1;
+    }
+
+    return acc;
+  }, {});
+  const summarizedRows = Object.values(summary);
+  // console.log("These is the code for customer ", rows);
   const [labsData, setLabsData] = useState<LabData[]>([
     { state: "Andhra Pradesh", active: 150, total: 200, inactive: 50 },
     { state: "Karnataka", active: 120, total: 150, inactive: 30 },
@@ -265,11 +287,9 @@ export default function Dashboard() {
         <Grid item xs={12} sm={6} md={3}>
           <Card>
             <CardContent>
-              <Typography color="textSecondary" gutterBottom>
-                Total Active Labs
-              </Typography>
-              <Typography variant="h5">
-                {categories?.result?.length || 0}
+              <Typography variant="h5" color="textSecondary" gutterBottom>
+                Total Active Labs:- {totalActive1} / {totalLab1}
+                total sel {sales?.result?.length}
               </Typography>
             </CardContent>
           </Card>
@@ -290,7 +310,15 @@ export default function Dashboard() {
               <Typography color="textSecondary" gutterBottom>
                 Total Media Items
               </Typography>
-              <Typography variant="h5">{orders?.result?.length}</Typography>
+              <Typography variant="h5">
+                Total News: {categories?.result?.length}
+              </Typography>
+              <Typography variant="h5">
+                Total Videos: {orders?.result?.length}
+              </Typography>
+              <Typography variant="h5">
+                Total Books: {products?.result?.length}
+              </Typography>
             </CardContent>
           </Card>
         </Grid>
@@ -309,17 +337,26 @@ export default function Dashboard() {
                   <TableRow>
                     <TableCell>State</TableCell>
                     <TableCell align="right">Active</TableCell>
-                    <TableCell align="right">Total</TableCell>
                     <TableCell align="right">Inactive</TableCell>
+                    <TableCell align="right">Total</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {labsData.map((lab) => (
+                  {/* {labsData.map((lab) => (
                     <TableRow key={lab.state}>
                       <TableCell>{lab.state}</TableCell>
                       <TableCell align="right">{lab.active}</TableCell>
                       <TableCell align="right">{lab.total}</TableCell>
                       <TableCell align="right">{lab.inactive}</TableCell>
+                    </TableRow>
+                  ))} */}
+
+                  {summarizedRows.map((lab: any) => (
+                    <TableRow key={lab.state}>
+                      <TableCell>{lab.state}</TableCell>
+                      <TableCell align="right">{lab.active}</TableCell>
+                      <TableCell align="right">{lab.inactive}</TableCell>
+                      <TableCell align="right">{lab.total}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -397,7 +434,7 @@ export default function Dashboard() {
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {filteredPerformers.map((performer, index) => (
+                  {rows.map((performer: any, index: any) => (
                     <TableRow key={performer.id}>
                       <TableCell>{index + 1}</TableCell>
                       <TableCell>{performer.labName}</TableCell>

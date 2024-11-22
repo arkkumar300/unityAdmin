@@ -111,6 +111,7 @@ const listAdminItems = [
       },
     ],
   },
+
   {
     name: "Farmers",
     icon: <AgricultureIcon />,
@@ -133,6 +134,23 @@ const listAdminItems = [
       },
     ],
   },
+  {
+    name: "Users Status",
+    icon: <PeopleIcon />,
+    path: "/app/users",
+    subcategories: [
+      {
+        name: "Active",
+        icon: <PendingIcon />,
+        path: "/app/users/4",
+      },
+      {
+        name: "In Active",
+        icon: <CheckBoxIcon />,
+        path: "/app/users/3",
+      },
+    ],
+  },
 ];
 
 type ShowMarketSubcategories = boolean;
@@ -149,7 +167,8 @@ type ShowReportsSubcategories = boolean;
 type SetShowReportsSubcategories = React.Dispatch<
   React.SetStateAction<boolean>
 >;
-
+type ShowUserStatusSubcategories = boolean;
+type SetUserStatusSubcategories = React.Dispatch<React.SetStateAction<boolean>>;
 export const mainListItems = (
   showMarketSubcategories: ShowMarketSubcategories,
   setShowMarketSubcategories: SetShowMarketSubcategories,
@@ -158,7 +177,9 @@ export const mainListItems = (
   showReportsSubcategories: ShowReportsSubcategories,
   setShowReportsSubcategories: SetShowReportsSubcategories,
   showTreatmentSubcategories: ShowTreatmentSubcategories,
-  setShowTreatmentSubcategories: SetShowTreatmentSubcategories
+  setShowTreatmentSubcategories: SetShowTreatmentSubcategories,
+  showUsersStatusSubcategories: ShowUserStatusSubcategories,
+  setShowUsersStatusSubcategories: SetUserStatusSubcategories
 ) => {
   return (
     <React.Fragment>
@@ -179,6 +200,7 @@ export const mainListItems = (
             {item.name === "Market" ||
             item.name === "Users" ||
             item.name === "Treatment" ||
+            item.name === "Users Status" ||
             item.name === "Reports" ? (
               <ListItemButton
                 onClick={() => {
@@ -194,6 +216,10 @@ export const mainListItems = (
                     console.log("teement Clicked ", showTreatmentSubcategories);
 
                     setShowTreatmentSubcategories(!showTreatmentSubcategories);
+                  } else if (item.name === "Users Status") {
+                    setShowUsersStatusSubcategories(
+                      !showUsersStatusSubcategories
+                    );
                   }
                 }}
               >
@@ -201,6 +227,13 @@ export const mainListItems = (
                 <ListItemText primary={item.name.toUpperCase()} />
                 {item.name === "Market" ? (
                   showMarketSubcategories ? (
+                    <ExpandLessIcon />
+                  ) : (
+                    <ExpandMoreIcon />
+                  )
+                ) : null}
+                {item.name === "Users Status" ? (
+                  showUsersStatusSubcategories ? (
                     <ExpandLessIcon />
                   ) : (
                     <ExpandMoreIcon />
@@ -297,6 +330,23 @@ export const mainListItems = (
               )}
             {item?.name === "Users" &&
               showUsersSubcategories &&
+              item?.subcategories && (
+                <List>
+                  {item?.subcategories.map((subcategory, subIndex) => (
+                    <ListItemButton
+                      key={subIndex}
+                      component={NavLink}
+                      to={subcategory?.path}
+                      sx={{ paddingLeft: "30px" }} // Indent subcategories
+                    >
+                      <ListItemIcon>{subcategory?.icon}</ListItemIcon>
+                      <ListItemText primary={subcategory?.name} />
+                    </ListItemButton>
+                  ))}
+                </List>
+              )}
+            {item?.name === "Users Status" &&
+              showUsersStatusSubcategories &&
               item?.subcategories && (
                 <List>
                   {item?.subcategories.map((subcategory, subIndex) => (
