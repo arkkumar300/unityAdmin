@@ -17,6 +17,7 @@ import { CustomerProvider } from "../hooks/useCustomer";
 import { SalesProvider } from "../hooks/useSales";
 import { MarketProvider } from "../hooks/useMarket";
 import { FarmerProvider } from "../hooks/useFarmer";
+import { ReportsProvider } from "../hooks/useReport";
 
 function CombinedComponent() {
   const { darkMode } = useTheme();
@@ -48,7 +49,9 @@ function CombinedComponent() {
                           <CustomerProvider>
                             <SalesProvider>
                               <FarmerProvider>
-                                <RoutesComponent />
+                                <ReportsProvider>
+                                  <RoutesComponent />
+                                </ReportsProvider>
                               </FarmerProvider>
                             </SalesProvider>
                           </CustomerProvider>

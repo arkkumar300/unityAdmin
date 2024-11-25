@@ -2,17 +2,14 @@ import { createContext, useContext } from "react";
 import { useQuery, useMutation, useQueryClient } from "react-query";
 import {
   getAllReportAdmin,
-  createSale,
-  updateSale,
-  deleteSale,
-  getAllReport,
+  getAllReportWithLab,
   getReportByWeek,
 } from "../../api/reportApi";
 import { useNotification } from "../useNotification";
 
-export const SalesContext = createContext({} as any);
+export const ReportsContext = createContext({} as any);
 
-export const SalesProvider = ({ children }: any) => {
+export const ReportsProvider = ({ children }: any) => {
   const queryClient = useQueryClient();
   const { showNotification } = useNotification();
 
@@ -22,45 +19,9 @@ export const SalesProvider = ({ children }: any) => {
     error,
   } = useQuery("sales", getAllReportAdmin);
 
-  const { data: report } = useQuery("report", getAllReport);
+  const { data: report } = useQuery("report", getAllReportWithLab);
 
   const { data: reportByWeek } = useQuery("reportByWeek", getReportByWeek);
-
-  const { mutate: createSaleMutation } = useMutation(createSale, {
-    onSuccess: () => {
-      queryClient.invalidateQueries("sales");
-      showNotification("Treatment Added successfully", "success");
-    },
-
-    onError: (error: any) => {
-      showNotification(error.message, "error");
-    },
-  });
-
-  const { mutate: updateSaleMutation } = useMutation(
-    (data: any) => updateSale(data.id, data),
-    {
-      onSuccess: () => {
-        queryClient.invalidateQueries("sales");
-        showNotification("Treatment Approved successfully", "success");
-      },
-
-      onError: (error: any) => {
-        showNotification(error.message.response.data.message, "error");
-      },
-    }
-  );
-
-  const { mutate: deleteSaleMutation } = useMutation(deleteSale, {
-    onSuccess: () => {
-      queryClient.invalidateQueries("sales");
-      showNotification("Treatment deleted successfully", "success");
-    },
-
-    onError: (error: any) => {
-      showNotification(error.message.response.data.message, "error");
-    },
-  });
 
   const value = {
     sales,
@@ -68,14 +29,11 @@ export const SalesProvider = ({ children }: any) => {
     isLoading,
     error,
     reportByWeek,
-    createSaleMutation,
-    updateSaleMutation,
-    deleteSaleMutation,
   };
 
   return (
-    <SalesContext.Provider value={value}>{children}</SalesContext.Provider>
+    <ReportsContext.Provider value={value}>{children}</ReportsContext.Provider>
   );
 };
 
-export const useSalesReport = () => useContext(SalesContext);
+export const useReport = () => useContext(ReportsContext);

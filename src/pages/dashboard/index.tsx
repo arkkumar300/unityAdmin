@@ -36,11 +36,11 @@
 //     </PageView>
 //   }
 
-//   if (!products || !orders || !customers || !report || !reportByWeek) {
-//     <PageView title="Dashboard">
-//       <LoadingComponent />
-//     </PageView>
-//   }
+// if (!products || !orders || !customers || !report || !reportByWeek) {
+//   <PageView title="Dashboard">
+//     <LoadingComponent />
+//   </PageView>
+// }
 
 //   console.log(" Customers - ",customers);
 
@@ -109,7 +109,7 @@ import { useSales } from "../../hooks/useSales";
 // import PageView from "../../components/PageView";
 import LoadingComponent from "../../components/LoadingComponent";
 import { useCategory } from "../../hooks/useCategory";
-import { useSalesReport } from "../../hooks/useReport";
+import { useReport } from "../../hooks/useReport";
 
 import {
   Container,
@@ -143,6 +143,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { is } from "date-fns/locale";
+import PageView from "../../components/PageView";
 
 interface LabData {
   state: string;
@@ -164,12 +165,6 @@ interface PerformerData {
   state: string;
 }
 
-interface MediaStats {
-  news: number;
-  videos: number;
-  books: number;
-}
-
 export default function Dashboard() {
   const [selectedState, setSelectedState] = useState("all");
   const [selectedTimeRange, setSelectedTimeRange] = useState("today");
@@ -177,14 +172,27 @@ export default function Dashboard() {
   const { orders } = useOrder();
   const { categories } = useCategory();
   const { products } = useProduct();
-  const { customers } = useCustomer();
-  const { report, reportByWeek, isLoading } = useSales();
-  const { sales } = useSalesReport();
-  console.log(" Sales - ", sales);
-  console.log("DATA", JSON.stringify(sales, null, 2));
+  const { customers, isLoading } = useCustomer();
+  const { sales, report } = useReport();
+  if (isLoading) {
+    console.log(" Orders oading L- ", orders);
 
-  const rows = customers?.result?.map((item: any) => {
-    return {
+    <PageView title="Dashboard">
+      <LoadingComponent />
+    </PageView>;
+  }
+  if (!products || !orders || !customers || !sales || !report) {
+    <PageView title="Dashboard">
+      <LoadingComponent />
+    </PageView>;
+  }
+
+  console.log(
+    "These is the code for customer daniel================start ",
+    report
+  );
+  const rows =
+    customers?.result?.map((item: any) => ({
       id: item?.id,
       name: item?.name,
       phoneNumber: item?.phoneNumber,
@@ -193,15 +201,33 @@ export default function Dashboard() {
       district: item?.district,
       area: item?.area,
       labName: item?.labName,
-      status: item?.status == "2" ? "Pending" : "Approved",
+      status: item?.status,
       createdAt: item?.updatedAt,
       isActive: item?.isActive,
-    };
-  });
+    })) || [];
+
+  const completedTestsByLab = report.result.reduce((acc: any, test: any) => {
+    const labName = test.tank?.name;
+    const state = test.tank?.farmer?.state;
+
+    if (labName) {
+      // const labKey = `${labName} - ${state}`;
+
+      if (!acc[labName]) {
+        acc[labName] = { labName, state, completedTests: 0 };
+      }
+
+      acc[labName].completedTests += 1;
+    }
+
+    return acc;
+  }, {});
+
   var totalLab1 = 0;
   var totalActive1 = 0;
   var totalInactive1 = 0;
-  const summary = rows.reduce((acc: any, lab: any) => {
+
+  const summary = rows?.reduce((acc: any, lab: any) => {
     const { state, isActive } = lab;
 
     if (!acc[state]) {
@@ -219,18 +245,100 @@ export default function Dashboard() {
 
     return acc;
   }, {});
+
   const summarizedRows = Object.values(summary);
-  // console.log("These is the code for customer ", rows);
-  const [labsData, setLabsData] = useState<LabData[]>([
-    { state: "Andhra Pradesh", active: 150, total: 200, inactive: 50 },
-    { state: "Karnataka", active: 120, total: 150, inactive: 30 },
-    { state: "Tamil Nadu", active: 100, total: 130, inactive: 30 },
-  ]);
+  // const [labsData, setLabsData] = useState<LabData[]>([
+  //   { state: "Andhra Pradesh", active: 150, total: 200, inactive: 50 },
+  //   { state: "Karnataka", active: 120, total: 150, inactive: 30 },
+  //   { state: "Tamil Nadu", active: 100, total: 130, inactive: 30 },
+  // ]);
+  const labState = [
+    { state: "Andhra Pradesh" },
+    { state: "Arunachal Pradesh" },
+    { state: "Assam" },
+    { state: "Bihar" },
+    { state: "Chhattisgarh" },
+    { state: "Goa" },
+    { state: "Gujarat" },
+    { state: "Haryana" },
+    { state: "Himachal Prade" },
+    { state: "Jharkhand" },
+    { state: "Karnataka" },
+    { state: "Kerala" },
+    { state: "Madhya Pradesh" },
+    { state: "Maharashtra" },
+    { state: "Manipur" },
+    { state: "Mizoram" },
+    { state: "Meghalaya" },
+    { state: "Nagaland" },
+    { state: "Odisha" },
+    { state: "Punjab" },
+    { state: "Sikkim" },
+    { state: "Rajasthan" },
+    { state: "Tamil Nadu" },
+    { state: "Telangana" },
+    { state: "Tripura" },
+    { state: "Uttarakhand" },
+    { state: "West Bengal" },
+    { state: "Una" },
+    { state: "Bagalkat" },
+    { state: "North Delhi" },
+    { state: "East Delhi" },
+    { state: "West Delhi" },
+    { state: "South Delhi" },
+    { state: "South West Delhi" },
+    { state: "New Delhi" },
+  ];
 
   const [completedTests, setCompletedTests] = useState<TestData[]>([
-    { type: "Water", count: 45, timestamp: new Date().toISOString() },
-    { type: "Shrimp", count: 32, timestamp: new Date().toISOString() },
-    { type: "Fish", count: 28, timestamp: new Date().toISOString() },
+    {
+      type: "Water",
+      count: sales.result.water,
+      timestamp: new Date().toISOString(),
+    },
+    {
+      type: "Shrimp",
+      count: sales.result.shrimp,
+      timestamp: new Date().toISOString(),
+    },
+
+    {
+      type: "Soil",
+      count: sales.result.soil,
+      timestamp: new Date().toISOString(),
+    },
+    {
+      type: "Fish",
+      count: sales.result.fish,
+      timestamp: new Date().toISOString(),
+    },
+    {
+      type: "Pcr",
+      count: sales.result.pcr,
+      timestamp: new Date().toISOString(),
+    },
+    {
+      type: "Feed",
+      count: sales.result.feed,
+      timestamp: new Date().toISOString(),
+    },
+    {
+      type: "Culture",
+      count: sales.result.culture,
+      timestamp: new Date().toISOString(),
+    },
+    {
+      type: "Total",
+      count:
+        sales.result.culture +
+        sales.result.feed +
+        sales.result.pcr +
+        sales.result.soil +
+        sales.result.fish +
+        sales.result.shrimp +
+        sales.result.water,
+      timestamp: new Date().toISOString(),
+    },
   ]);
 
   const [topPerformers, setTopPerformers] = useState<PerformerData[]>(
@@ -244,14 +352,8 @@ export default function Dashboard() {
     }))
   );
 
-  const [mediaStats, setMediaStats] = useState<MediaStats>({
-    news: 150,
-    videos: 75,
-    books: 45,
-  });
-
   // Calculate totals
-  const totalActiveLabs = labsData.reduce((sum, lab) => sum + lab.active, 0);
+  // const totalActiveLabs = labsData.reduce((sum, lab) => sum + lab.active, 0);
   const totalCompletedTests = completedTests.reduce(
     (sum, test) => sum + test.count,
     0
@@ -269,13 +371,20 @@ export default function Dashboard() {
   const handleTabChange = (event: any, newValue: number) => {
     setTabValue(newValue);
   };
-
+  const completedTestsByStateObject = Object.values(completedTestsByLab).sort(
+    (a: any, b: any) => b.completedTests - a.completedTests
+  );
+  const filterByState = (state: string) => {
+    return completedTestsByStateObject.filter(
+      (item: any) => item.state === state
+    );
+  };
   // Filter top performers based on selected state
   const filteredPerformers =
     selectedState === "all"
       ? topPerformers
       : topPerformers.filter((performer) => performer.state === selectedState);
-
+  isLoading && <LoadingComponent />;
   return (
     <Container maxWidth="xl" sx={{ mt: 4, mb: 4 }}>
       <Typography variant="h4" gutterBottom>
@@ -289,7 +398,7 @@ export default function Dashboard() {
             <CardContent>
               <Typography variant="h5" color="textSecondary" gutterBottom>
                 Total Active Labs:- {totalActive1} / {totalLab1}
-                total sel {sales?.result?.length}
+                {/* {completedTestsByState.state} */}
               </Typography>
             </CardContent>
           </Card>
@@ -342,15 +451,6 @@ export default function Dashboard() {
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {/* {labsData.map((lab) => (
-                    <TableRow key={lab.state}>
-                      <TableCell>{lab.state}</TableCell>
-                      <TableCell align="right">{lab.active}</TableCell>
-                      <TableCell align="right">{lab.total}</TableCell>
-                      <TableCell align="right">{lab.inactive}</TableCell>
-                    </TableRow>
-                  ))} */}
-
                   {summarizedRows.map((lab: any) => (
                     <TableRow key={lab.state}>
                       <TableCell>{lab.state}</TableCell>
@@ -416,7 +516,7 @@ export default function Dashboard() {
               <InputLabel>State Filter</InputLabel>
               <Select value={selectedState} onChange={handleStateChange}>
                 <MenuItem value="all">All States</MenuItem>
-                {labsData.map((lab) => (
+                {labState.map((lab: any) => (
                   <MenuItem key={lab.state} value={lab.state}>
                     {lab.state}
                   </MenuItem>
@@ -434,16 +534,18 @@ export default function Dashboard() {
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {rows.map((performer: any, index: any) => (
-                    <TableRow key={performer.id}>
-                      <TableCell>{index + 1}</TableCell>
-                      <TableCell>{performer.labName}</TableCell>
-                      <TableCell>{performer.state}</TableCell>
-                      <TableCell align="right">
-                        {performer.testsCompleted}
-                      </TableCell>
-                    </TableRow>
-                  ))}
+                  {completedTestsByStateObject.map(
+                    (performer: any, index: any) => (
+                      <TableRow key={performer.id}>
+                        <TableCell>{index + 1}</TableCell>
+                        <TableCell>{performer.labName}</TableCell>
+                        <TableCell>{performer.state}</TableCell>
+                        <TableCell align="right">
+                          {performer.completedTests}
+                        </TableCell>
+                      </TableRow>
+                    )
+                  )}
                 </TableBody>
               </Table>
             </TableContainer>
