@@ -110,6 +110,7 @@ import { useSales } from "../../hooks/useSales";
 import LoadingComponent from "../../components/LoadingComponent";
 import { useCategory } from "../../hooks/useCategory";
 import { useReport } from "../../hooks/useReport";
+import DateTimeFilter from "./DateTimeFilter";
 
 import {
   Container,
@@ -214,7 +215,20 @@ export default function Dashboard() {
 
     return acc;
   }, {});
-
+  const [dateFilter, setDateFilter] = useState("today"); // New State for Date Filter
+  const [dateRange, setDateRange] = useState<[Date | null, Date | null]>([
+    null,
+    null,
+  ]);
+  const handleDateFilterChange = (
+    filter: string,
+    range?: [Date | null, Date | null]
+  ) => {
+    setDateFilter(filter);
+    if (filter === "range" && range) {
+      setDateRange(range);
+    }
+  };
   var totalLab1 = 0;
   var totalActive1 = 0;
   var totalInactive1 = 0;
@@ -338,9 +352,6 @@ export default function Dashboard() {
     }))
   );
 
-  // setTopPerformers(Object.values(completedTestsByLab));
-  // Calculate totals
-  // const totalActiveLabs = labsData.reduce((sum, lab) => sum + lab.active, 0);
   const totalCompletedTests = completedTests.reduce(
     (sum, test) => sum + test.count,
     0
@@ -491,7 +502,8 @@ export default function Dashboard() {
         </Grid>
 
         {/* Top Performers */}
-        <Grid item xs={12}>
+
+        {/* <Grid item xs={12}>
           <Paper sx={{ p: 2 }}>
             <Box sx={{ borderBottom: 1, borderColor: "divider", mb: 2 }}>
               <Tabs value={tabValue} onChange={handleTabChange}>
@@ -537,8 +549,71 @@ export default function Dashboard() {
               </Table>
             </TableContainer>
           </Paper>
-        </Grid>
+        </Grid> */}
+        <Grid item xs={12}>
+          <Paper sx={{ p: 2 }}>
+            <Box sx={{ borderBottom: 1, borderColor: "divider", mb: 2 }}>
+              <Tabs value={tabValue} onChange={handleTabChange}>
+                <Tab label="Top Performers" />
+                <Tab label="All Time Records" />
+              </Tabs>
+            </Box>
 
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+                mb: 2,
+              }}
+            >
+              <FormControl sx={{ minWidth: 120 }}>
+                <InputLabel>State Filter</InputLabel>
+                <Select value={selectedState} onChange={handleStateChange}>
+                  <MenuItem value="all">All States</MenuItem>
+                  {labState.map((lab: any) => (
+                    <MenuItem key={lab.state} value={lab.state}>
+                      {lab.state}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+
+              <DateTimeFilter
+                dateFilter={dateFilter}
+                dateRange={dateRange}
+                onDateFilterChange={handleDateFilterChange}
+              />
+            </Box>
+
+            <TableContainer>
+              <Table>
+                <TableHead>
+                  <TableRow>
+                    <TableCell>Rank</TableCell>
+                    <TableCell>Lab Name</TableCell>
+                    <TableCell>State</TableCell>
+                    <TableCell align="right">Tests Completed</TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {completedTestsByStateObject.map(
+                    (performer: any, index: any) => (
+                      <TableRow key={performer.id}>
+                        <TableCell>{index + 1}</TableCell>
+                        <TableCell>{performer.labName}</TableCell>
+                        <TableCell>{performer.state}</TableCell>
+                        <TableCell align="right">
+                          {performer.completedTests}
+                        </TableCell>
+                      </TableRow>
+                    )
+                  )}
+                </TableBody>
+              </Table>
+            </TableContainer>
+          </Paper>
+        </Grid>
         {/* Statistics Graph */}
         <Grid item xs={12}>
           <Paper sx={{ p: 2 }}>

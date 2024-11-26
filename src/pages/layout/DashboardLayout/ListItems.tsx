@@ -142,12 +142,12 @@ const listAdminItems = [
       {
         name: "Active",
         icon: <PendingIcon />,
-        path: "/app/users/4",
+        path: "/app/users/3",
       },
       {
         name: "In Active",
         icon: <CheckBoxIcon />,
-        path: "/app/users/3",
+        path: "/app/users/4",
       },
     ],
   },
