@@ -14,17 +14,17 @@ export const ReportsProvider = ({ children }: any) => {
   const { showNotification } = useNotification();
 
   const {
-    data: sales,
+    data: salesReport,
     isLoading,
     error,
-  } = useQuery("sales", getAllReportAdmin);
+  } = useQuery("salesReport", getAllReportAdmin);
 
   const { data: report } = useQuery("report", getAllReportWithLab);
 
   const { data: reportByWeek } = useQuery("reportByWeek", getReportByWeek);
 
   const value = {
-    sales,
+    salesReport,
     report,
     isLoading,
     error,

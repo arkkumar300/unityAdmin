@@ -92,7 +92,7 @@
 // };
 
 // export default Dashboard;
-"use client";
+// "use client";
 import { useEffect, useState } from "react";
 // import TotalItem from "./TotalItemCard";
 // import TotalOrder from "./TotalOrderCard";
@@ -173,24 +173,18 @@ export default function Dashboard() {
   const { categories } = useCategory();
   const { products } = useProduct();
   const { customers, isLoading } = useCustomer();
-  const { sales, report } = useReport();
+  const { salesReport, report } = useReport();
+  const { sales } = useSales();
   if (isLoading) {
-    console.log(" Orders oading L- ", orders);
-
     <PageView title="Dashboard">
       <LoadingComponent />
     </PageView>;
   }
-  if (!products || !orders || !customers || !sales || !report) {
+  if (!products || !orders || !customers || !salesReport || !report) {
     <PageView title="Dashboard">
       <LoadingComponent />
     </PageView>;
   }
-
-  console.log(
-    "These is the code for customer daniel================start ",
-    report
-  );
   const rows =
     customers?.result?.map((item: any) => ({
       id: item?.id,
@@ -211,8 +205,6 @@ export default function Dashboard() {
     const state = test.tank?.farmer?.state;
 
     if (labName) {
-      // const labKey = `${labName} - ${state}`;
-
       if (!acc[labName]) {
         acc[labName] = { labName, state, completedTests: 0 };
       }
@@ -245,13 +237,7 @@ export default function Dashboard() {
 
     return acc;
   }, {});
-
   const summarizedRows = Object.values(summary);
-  // const [labsData, setLabsData] = useState<LabData[]>([
-  //   { state: "Andhra Pradesh", active: 150, total: 200, inactive: 50 },
-  //   { state: "Karnataka", active: 120, total: 150, inactive: 30 },
-  //   { state: "Tamil Nadu", active: 100, total: 130, inactive: 30 },
-  // ]);
   const labState = [
     { state: "Andhra Pradesh" },
     { state: "Arunachal Pradesh" },
@@ -293,50 +279,50 @@ export default function Dashboard() {
   const [completedTests, setCompletedTests] = useState<TestData[]>([
     {
       type: "Water",
-      count: sales.result.water,
+      count: salesReport.result.water,
       timestamp: new Date().toISOString(),
     },
     {
       type: "Shrimp",
-      count: sales.result.shrimp,
+      count: salesReport.result.shrimp,
       timestamp: new Date().toISOString(),
     },
 
     {
       type: "Soil",
-      count: sales.result.soil,
+      count: salesReport.result.soil,
       timestamp: new Date().toISOString(),
     },
     {
       type: "Fish",
-      count: sales.result.fish,
+      count: salesReport.result.fish,
       timestamp: new Date().toISOString(),
     },
     {
       type: "Pcr",
-      count: sales.result.pcr,
+      count: salesReport.result.pcr,
       timestamp: new Date().toISOString(),
     },
     {
       type: "Feed",
-      count: sales.result.feed,
+      count: salesReport.result.feed,
       timestamp: new Date().toISOString(),
     },
     {
       type: "Culture",
-      count: sales.result.culture,
+      count: salesReport.result.culture,
       timestamp: new Date().toISOString(),
     },
     {
       type: "Total",
       count:
-        sales.result.culture +
-        sales.result.feed +
-        sales.result.pcr +
-        sales.result.soil +
-        sales.result.fish +
-        sales.result.shrimp +
-        sales.result.water,
+        salesReport.result.culture +
+        salesReport.result.feed +
+        salesReport.result.pcr +
+        salesReport.result.soil +
+        salesReport.result.fish +
+        salesReport.result.shrimp +
+        salesReport.result.water,
       timestamp: new Date().toISOString(),
     },
   ]);
@@ -352,6 +338,7 @@ export default function Dashboard() {
     }))
   );
 
+  // setTopPerformers(Object.values(completedTestsByLab));
   // Calculate totals
   // const totalActiveLabs = labsData.reduce((sum, lab) => sum + lab.active, 0);
   const totalCompletedTests = completedTests.reduce(
