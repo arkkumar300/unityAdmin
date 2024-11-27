@@ -93,6 +93,7 @@
 
 // export default Dashboard;
 // "use client";
+
 import { useEffect, useState } from "react";
 // import TotalItem from "./TotalItemCard";
 // import TotalOrder from "./TotalOrderCard";
@@ -173,8 +174,11 @@ export default function Dashboard() {
   const { orders } = useOrder();
   const { categories } = useCategory();
   const { products } = useProduct();
-  const { customers, isLoading } = useCustomer();
-  const { salesReport, report } = useReport();
+  const { customers } = useCustomer();
+  const { salesReport, report, isLoading } = useReport();
+  const [page, setPage] = useState(0); // Current page
+  const [rowsPerPage, setRowsPerPage] = useState(10); // Number of rows per page
+
   const { sales } = useSales();
   if (isLoading) {
     <PageView title="Dashboard">
@@ -201,7 +205,7 @@ export default function Dashboard() {
       isActive: item?.isActive,
     })) || [];
 
-  const completedTestsByLab = report.result.reduce((acc: any, test: any) => {
+  const completedTestsByLab = report?.result?.reduce((acc: any, test: any) => {
     const labName = test.tank?.name;
     const state = test.tank?.farmer?.state;
 
@@ -251,7 +255,8 @@ export default function Dashboard() {
 
     return acc;
   }, {});
-  const summarizedRows = Object.values(summary);
+  // daniel
+  const summarizedRows = Object.values(summary || {});
   const labState = [
     { state: "Andhra Pradesh" },
     { state: "Arunachal Pradesh" },
@@ -293,50 +298,50 @@ export default function Dashboard() {
   const [completedTests, setCompletedTests] = useState<TestData[]>([
     {
       type: "Water",
-      count: salesReport.result.water,
+      count: salesReport?.result.water,
       timestamp: new Date().toISOString(),
     },
     {
       type: "Shrimp",
-      count: salesReport.result.shrimp,
+      count: salesReport?.result.shrimp,
       timestamp: new Date().toISOString(),
     },
 
     {
       type: "Soil",
-      count: salesReport.result.soil,
+      count: salesReport?.result.soil,
       timestamp: new Date().toISOString(),
     },
     {
       type: "Fish",
-      count: salesReport.result.fish,
+      count: salesReport?.result.fish,
       timestamp: new Date().toISOString(),
     },
     {
       type: "Pcr",
-      count: salesReport.result.pcr,
+      count: salesReport?.result.pcr,
       timestamp: new Date().toISOString(),
     },
     {
       type: "Feed",
-      count: salesReport.result.feed,
+      count: salesReport?.result.feed,
       timestamp: new Date().toISOString(),
     },
     {
       type: "Culture",
-      count: salesReport.result.culture,
+      count: salesReport?.result.culture,
       timestamp: new Date().toISOString(),
     },
     {
       type: "Total",
       count:
-        salesReport.result.culture +
-        salesReport.result.feed +
-        salesReport.result.pcr +
-        salesReport.result.soil +
-        salesReport.result.fish +
-        salesReport.result.shrimp +
-        salesReport.result.water,
+        salesReport?.result.culture +
+        salesReport?.result.feed +
+        salesReport?.result.pcr +
+        salesReport?.result.soil +
+        salesReport?.result.fish +
+        salesReport?.result.shrimp +
+        salesReport?.result.water,
       timestamp: new Date().toISOString(),
     },
   ]);
@@ -369,9 +374,27 @@ export default function Dashboard() {
   const handleTabChange = (event: any, newValue: number) => {
     setTabValue(newValue);
   };
-  const completedTestsByStateObject = Object.values(completedTestsByLab).sort(
-    (a: any, b: any) => b.completedTests - a.completedTests
+  // Calculate rows for the current page
+  const paginatedRows = summarizedRows.slice(
+    page * rowsPerPage,
+    page * rowsPerPage + rowsPerPage
   );
+
+  // Handle page change
+  const handleChangePage = (event: unknown, newPage: number) => {
+    setPage(newPage);
+  };
+
+  // Handle rows per page change
+  const handleChangeRowsPerPage = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setRowsPerPage(parseInt(event.target.value, 10));
+    setPage(0); // Reset to first page when changing rows per page
+  };
+  const completedTestsByStateObject = Object.values(
+    completedTestsByLab || {}
+  ).sort((a: any, b: any) => b.completedTests - a.completedTests);
   const filterByState = (state: string) => {
     return completedTestsByStateObject.filter(
       (item: any) => item.state === state
@@ -395,8 +418,13 @@ export default function Dashboard() {
           <Card>
             <CardContent>
               <Typography variant="h5" color="textSecondary" gutterBottom>
-                Total Active Labs:- {totalActive1} / {totalLab1}
-                {/* {completedTestsByState.state} */}
+                Labs Information
+                <Typography variant="h5" color="textPrimary" gutterBottom>
+                  Total Active Labs:- {totalActive1} / {totalLab1}
+                </Typography>
+                <Typography variant="h5" color="textPrimary" gutterBottom>
+                  Total Inactive Labs:- {totalInactive1} / {totalLab1}
+                </Typography>
               </Typography>
             </CardContent>
           </Card>
@@ -432,6 +460,7 @@ export default function Dashboard() {
       </Grid>
 
       {/* Labs by State */}
+
       <Grid container spacing={3}>
         <Grid item xs={12} md={8}>
           <Paper sx={{ p: 2 }}>
@@ -500,56 +529,7 @@ export default function Dashboard() {
             </TableContainer>
           </Paper>
         </Grid>
-
-        {/* Top Performers */}
-
-        {/* <Grid item xs={12}>
-          <Paper sx={{ p: 2 }}>
-            <Box sx={{ borderBottom: 1, borderColor: "divider", mb: 2 }}>
-              <Tabs value={tabValue} onChange={handleTabChange}>
-                <Tab label="Top Performers" />
-                <Tab label="All Time Records" />
-              </Tabs>
-            </Box>
-            <FormControl sx={{ mb: 2, minWidth: 120 }}>
-              <InputLabel>State Filter</InputLabel>
-              <Select value={selectedState} onChange={handleStateChange}>
-                <MenuItem value="all">All States</MenuItem>
-                {labState.map((lab: any) => (
-                  <MenuItem key={lab.state} value={lab.state}>
-                    {lab.state}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-            <TableContainer>
-              <Table>
-                <TableHead>
-                  <TableRow>
-                    <TableCell>Rank</TableCell>
-                    <TableCell>Lab Name</TableCell>
-                    <TableCell>State</TableCell>
-                    <TableCell align="right">Tests Completed</TableCell>
-                  </TableRow>
-                </TableHead>
-                <TableBody>
-                  {completedTestsByStateObject.map(
-                    (performer: any, index: any) => (
-                      <TableRow key={performer.id}>
-                        <TableCell>{index + 1}</TableCell>
-                        <TableCell>{performer.labName}</TableCell>
-                        <TableCell>{performer.state}</TableCell>
-                        <TableCell align="right">
-                          {performer.completedTests}
-                        </TableCell>
-                      </TableRow>
-                    )
-                  )}
-                </TableBody>
-              </Table>
-            </TableContainer>
-          </Paper>
-        </Grid> */}
+        {/*  Top Performers and All Time Records Tab */}
         <Grid item xs={12}>
           <Paper sx={{ p: 2 }}>
             <Box sx={{ borderBottom: 1, borderColor: "divider", mb: 2 }}>
