@@ -327,6 +327,11 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
+import { Button, Dialog, DialogTitle, DialogContent } from "@mui/material";
+import { EventForm } from "./EventForm";
+import { EventList } from "./EventList";
+import { useEventContext, Event } from "./EventContext";
+
 import PageView from "../../components/PageView";
 import LabsByState from "./PerformanceFilteredDataGrid";
 import PerformanceDashboard from "./TopPerfirmanceLabs";
@@ -374,7 +379,14 @@ export default function Dashboard() {
       </PageView>
     );
   }
+  const { events, loading } = useEventContext();
+  const [open, setOpen] = useState(false);
+  const [editingEvent, setEditingEvent] = useState<Event | null>(null);
 
+  const handleClose = () => {
+    setOpen(false);
+    setEditingEvent(null);
+  };
   const rows =
     customers?.result?.map((item: any) => ({
       id: item?.id,
@@ -390,55 +402,55 @@ export default function Dashboard() {
       isActive: item?.isActive,
     })) || [];
 
-  const [completedTests, setCompletedTests] = useState<TestData[]>([
-    {
-      type: "Water",
-      count: salesReport?.result.water,
-      timestamp: new Date().toISOString(),
-    },
-    {
-      type: "Shrimp",
-      count: salesReport?.result.shrimp,
-      timestamp: new Date().toISOString(),
-    },
-    {
-      type: "Soil",
-      count: salesReport?.result.soil,
-      timestamp: new Date().toISOString(),
-    },
-    {
-      type: "Fish",
-      count: salesReport?.result.fish,
-      timestamp: new Date().toISOString(),
-    },
-    {
-      type: "Pcr",
-      count: salesReport?.result.pcr,
-      timestamp: new Date().toISOString(),
-    },
-    {
-      type: "Feed",
-      count: salesReport?.result.feed,
-      timestamp: new Date().toISOString(),
-    },
-    {
-      type: "Culture",
-      count: salesReport?.result.culture,
-      timestamp: new Date().toISOString(),
-    },
-    {
-      type: "Total",
-      count:
-        salesReport?.result.culture +
-        salesReport?.result.feed +
-        salesReport?.result.pcr +
-        salesReport?.result.soil +
-        salesReport?.result.fish +
-        salesReport?.result.shrimp +
-        salesReport?.result.water,
-      timestamp: new Date().toISOString(),
-    },
-  ]);
+  // const [completedTests, setCompletedTests] = useState<TestData[]>([
+  //   {
+  //     type: "Water",
+  //     count: salesReport?.result.water,
+  //     timestamp: new Date().toISOString(),
+  //   },
+  //   {
+  //     type: "Shrimp",
+  //     count: salesReport?.result.shrimp,
+  //     timestamp: new Date().toISOString(),
+  //   },
+  //   {
+  //     type: "Soil",
+  //     count: salesReport?.result.soil,
+  //     timestamp: new Date().toISOString(),
+  //   },
+  //   {
+  //     type: "Fish",
+  //     count: salesReport?.result.fish,
+  //     timestamp: new Date().toISOString(),
+  //   },
+  //   {
+  //     type: "Pcr",
+  //     count: salesReport?.result.pcr,
+  //     timestamp: new Date().toISOString(),
+  //   },
+  //   {
+  //     type: "Feed",
+  //     count: salesReport?.result.feed,
+  //     timestamp: new Date().toISOString(),
+  //   },
+  //   {
+  //     type: "Culture",
+  //     count: salesReport?.result.culture,
+  //     timestamp: new Date().toISOString(),
+  //   },
+  //   {
+  //     type: "Total",
+  //     count:
+  //       salesReport?.result.culture +
+  //       salesReport?.result.feed +
+  //       salesReport?.result.pcr +
+  //       salesReport?.result.soil +
+  //       salesReport?.result.fish +
+  //       salesReport?.result.shrimp +
+  //       salesReport?.result.water,
+  //     timestamp: new Date().toISOString(),
+  //   },
+  // ]);
 
   const [topPerformers, setTopPerformers] = useState<PerformerData[]>(
     Array.from({ length: 10 }, (_, i) => ({
@@ -451,20 +463,20 @@ export default function Dashboard() {
     }))
   );
 
-  const completedTestsByLab = report?.result?.reduce((acc: any, test: any) => {
-    const labName = test.tank?.name;
-    const state = test.tank?.farmer?.state;
+  // const completedTestsByLab = report?.result?.reduce((acc: any, test: any) => {
+  //   const labName = test.tank?.name;
+  //   const state = test.tank?.farmer?.state;
 
-    if (labName) {
-      if (!acc[labName]) {
-        acc[labName] = { labName, state, completedTests: 0 };
-      }
+  //   if (labName) {
+  //     if (!acc[labName]) {
+  //       acc[labName] = { labName, state, completedTests: 0 };
+  //     }
 
-      acc[labName].completedTests += 1;
-    }
+  //     acc[labName].completedTests += 1;
+  //   }
 
-    return acc;
-  }, {});
+  //   return acc;
+  // }, {});
 
   var totalLab1 = 0;
   var totalActive1 = 0;
@@ -491,9 +503,9 @@ export default function Dashboard() {
 
   const summarizedRows = Object.values(summary || {});
 
-  const completedTestsByStateObject = Object.values(
-    completedTestsByLab || {}
-  ).sort((a: any, b: any) => b.completedTests - a.completedTests);
+  // const completedTestsByStateObject = Object.values(
+  //   completedTestsByLab || {}
+  // ).sort((a: any, b: any) => b.completedTests - a.completedTests);
 
   return (
     <Container maxWidth="xl" sx={{ mt: 4, mb: 4 }}>
@@ -524,9 +536,7 @@ export default function Dashboard() {
               <Typography color="textSecondary" gutterBottom>
                 Completed Tests Today
               </Typography>
-              <Typography variant="h5">
-                {completedTests[9]?.count || 0}
-              </Typography>
+              <Typography variant="h5">{75}</Typography>
             </CardContent>
           </Card>
         </Grid>
@@ -547,6 +557,25 @@ export default function Dashboard() {
               </Typography>
             </CardContent>
           </Card>
+        </Grid>
+        <Grid item xs={12} sm={6} md={3}>
+          <Button variant="outlined" onClick={() => setOpen(true)}>
+            Manage Events
+          </Button>
+          <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
+            <DialogTitle>Event Manager</DialogTitle>
+            <DialogContent>
+              <EventForm initialEvent={editingEvent} onSubmit={handleClose} />
+              <EventList
+                events={events}
+                loading={loading}
+                onEdit={(event) => {
+                  setEditingEvent(event);
+                  setOpen(true);
+                }}
+              />
+            </DialogContent>
+          </Dialog>
         </Grid>
       </Grid>
 
