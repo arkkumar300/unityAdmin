@@ -5,10 +5,7 @@
       "use": "@vercel/node"
     }
   ],
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/"
-    }
-  ]
+  
+    "routes": [{ "handle": "filesystem" }]
+  
 }
