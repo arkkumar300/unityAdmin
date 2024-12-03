@@ -18,7 +18,8 @@ import { SalesProvider } from "../hooks/useSales";
 import { MarketProvider } from "../hooks/useMarket";
 import { FarmerProvider } from "../hooks/useFarmer";
 import { ReportsProvider } from "../hooks/useReport";
-import { EventProvider } from "../pages/dashboard/EventContext";
+import { EmployerProvider } from "../hooks/useEmployer";
+import { EventProvider } from "../hooks/useEvent";
 
 function CombinedComponent() {
   const { darkMode } = useTheme();
@@ -52,7 +53,9 @@ function CombinedComponent() {
                               <FarmerProvider>
                                 <ReportsProvider>
                                   <EventProvider>
-                                    <RoutesComponent />
+                                    <EmployerProvider>
+                                      <RoutesComponent />
+                                    </EmployerProvider>
                                   </EventProvider>
                                 </ReportsProvider>
                               </FarmerProvider>

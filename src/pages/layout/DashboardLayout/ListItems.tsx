@@ -29,16 +29,27 @@ import PhishingIcon from "@mui/icons-material/Phishing";
 import SailingIcon from "@mui/icons-material/Sailing";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
+import WorkIcon from "@mui/icons-material/Work";
 import { useState } from "react";
 import PendingIcon from "@mui/icons-material/Pending";
 import CheckBoxIcon from "@mui/icons-material/CheckBox";
-// import AssessmentIcon from "@mui/icons-material/Assessment";
+import { CalendarToday } from "@mui/icons-material";
 
 const listAdminItems = [
   {
     name: "Dashboard",
     icon: <DashbordIcon />,
     path: "/app/dashboard",
+  },
+  {
+    name: "Lunar Calendar",
+    icon: <CalendarToday />,
+    path: "/app/lunar-calendar",
+  },
+  {
+    name: "Employers",
+    icon: <WorkIcon />,
+    path: "/app/employers",
   },
   {
     name: "News",

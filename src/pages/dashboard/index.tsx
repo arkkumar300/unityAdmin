@@ -327,10 +327,6 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-import { Button, Dialog, DialogTitle, DialogContent } from "@mui/material";
-import { EventForm } from "./EventForm";
-import { EventList } from "./EventList";
-import { useEventContext, Event } from "./EventContext";
 
 import PageView from "../../components/PageView";
 import LabsByState from "./PerformanceFilteredDataGrid";
@@ -342,12 +338,6 @@ interface LabData {
   active: number;
   total: number;
   inactive: number;
-}
-
-interface TestData {
-  type: string;
-  count: number;
-  timestamp: string;
 }
 
 interface PerformerData {
@@ -379,14 +369,14 @@ export default function Dashboard() {
       </PageView>
     );
   }
-  const { events, loading } = useEventContext();
-  const [open, setOpen] = useState(false);
-  const [editingEvent, setEditingEvent] = useState<Event | null>(null);
+  // const { events, loading } = useEventContext();
+  // const [open, setOpen] = useState(false);
+  // const [editingEvent, setEditingEvent] = useState<Event | null>(null);
 
-  const handleClose = () => {
-    setOpen(false);
-    setEditingEvent(null);
-  };
+  // const handleClose = () => {
+  //   setOpen(false);
+  //   setEditingEvent(null);
+  // };
   const rows =
     customers?.result?.map((item: any) => ({
       id: item?.id,
@@ -558,7 +548,7 @@ export default function Dashboard() {
             </CardContent>
           </Card>
         </Grid>
-        <Grid item xs={12} sm={6} md={3}>
+        {/* <Grid item xs={12} sm={6} md={3}>
           <Button variant="outlined" onClick={() => setOpen(true)}>
             Manage Events
           </Button>
@@ -576,7 +566,7 @@ export default function Dashboard() {
               />
             </DialogContent>
           </Dialog>
-        </Grid>
+        </Grid> */}
       </Grid>
 
       <Grid container spacing={3}>

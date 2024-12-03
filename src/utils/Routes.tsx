@@ -54,6 +54,8 @@ import Settings from "../pages/settings";
 import Profile from "../pages/profile";
 import ReportsList from "../pages/reports";
 import ReportsDetail from "../pages/reports/CategoryDetail";
+import LunarEvents from "../pages/lunaevent";
+import Employers from "../pages/employer";
 
 const RoutesComponent = () => {
   return (
@@ -66,6 +68,8 @@ const RoutesComponent = () => {
         <Route path="/" element={<Navigate to="/app/dashboard" />} />
         <Route path="app" element={<DashboardContent />}>
           <Route path="dashboard" element={<Dashboard />} />
+          <Route path="lunar-calendar" element={<LunarEvents />} />
+          <Route path="employers" element={<Employers />} />
           <Route path="news" element={<Outlet />}>
             <Route index element={<CategoriesList />} />
             <Route path=":id" element={<CategoryDetail />} />
