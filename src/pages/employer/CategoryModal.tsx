@@ -48,7 +48,7 @@ const FormDialog = ({
   rolesList,
 }: FormDialogProps) => {
   const initialValues = {
-    id: selectedCategory ? selectedCategory.name : "",
+    id: selectedCategory ? selectedCategory.id : "",
     name: selectedCategory ? selectedCategory.name : "",
     phone: selectedCategory ? selectedCategory.phone : "",
     password: selectedCategory ? selectedCategory.password : "",
@@ -63,13 +63,13 @@ const FormDialog = ({
   const handleRoleToggle = (
     roleId: number,
     setFieldValue: Function,
-    currentRoles: number[]
+    currentRolesId: number[]
   ) => {
-    const updatedRoles = currentRoles.includes(roleId)
-      ? currentRoles.filter((id) => id !== roleId)
-      : [...currentRoles, roleId];
+    const updatedRolesId = currentRolesId.includes(roleId)
+      ? currentRolesId.filter((id) => id !== roleId)
+      : [...currentRolesId, roleId];
 
-    setFieldValue("roles", updatedRoles);
+    setFieldValue("rolesId", updatedRolesId); // Update the correct field
   };
 
   return (
