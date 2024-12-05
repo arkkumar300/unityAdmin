@@ -2,11 +2,7 @@
   "builds": [
     {
       "src": "package.json",
-      "use": "@vercel/static-build",
-      "config": {
-        "buildCommand": "vite build",
-        "outputDirectory": "dist"
-      }
+      "use": "@vercel/node"
     }
   ],
 
