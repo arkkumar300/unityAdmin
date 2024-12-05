@@ -23,8 +23,6 @@ import "react-quill/dist/quill.snow.css";
 import { useDropzone } from "react-dropzone";
 import { Phone } from "@mui/icons-material";
 
-// Constants
-const durationTypeList = ["days", "hours", "months", "years"];
 const url = import.meta.env.VITE_API_URL;
 const token = localStorage.getItem("token") || "";
 
@@ -55,43 +53,25 @@ const FormDialog = ({
     phone: selectedCategory ? selectedCategory.phone : "",
     password: selectedCategory ? selectedCategory.password : "",
     roles: selectedCategory ? selectedCategory.roles : [],
+    rolesId: selectedCategory ? selectedCategory.rolesId : [],
   };
 
   const validationSchema = Yup.object({
-    title: Yup.string().required("Title is Required"),
+    name: Yup.string().required("Name is Required"),
   });
 
-  const [content, setContent] = useState("");
-  const [topicId, setTopicId] = useState("");
-  const [allTopics, setTopics] = useState([{ id: "", name: "" }]);
-  const [file, setFile] = useState<File | null>(null);
-
-  const handleParent = (
-    event: React.ChangeEvent<{ value?: string | unknown }>
+  const handleRoleToggle = (
+    roleId: number,
+    setFieldValue: Function,
+    currentRoles: number[]
   ) => {
-    setTopicId(event.target.value as string);
+    const updatedRoles = currentRoles.includes(roleId)
+      ? currentRoles.filter((id) => id !== roleId)
+      : [...currentRoles, roleId];
+
+    setFieldValue("roles", updatedRoles);
   };
 
-  useEffect(() => {
-    async function fetchTopic() {
-      const response = await fetch(`${url}topic/`, {
-        headers: {
-          "Content-Type": "application/json",
-          authtoken: token,
-        },
-      });
-      const data = await response.json();
-      setTopics(data?.result);
-    }
-    fetchTopic();
-  }, []);
-
-  const handleRoleToggle = (role: string) => {
-    const updatedRoles = initialValues.roles.includes(role)
-      ? initialValues.roles.filter((r: any) => r !== role)
-      : [...initialValues.roles, role];
-    setSelectedCategory({ ...selectedCategory, roles: updatedRoles });
-  };
   return (
     <Dialog
       open={open}
@@ -125,10 +105,10 @@ const FormDialog = ({
             handleBlur,
             handleSubmit,
             isSubmitting,
+            setFieldValue,
           }) => (
             <form onSubmit={handleSubmit}>
               <TextField
-                autoFocus
                 id="name"
                 label="Name"
                 type="text"
@@ -138,11 +118,9 @@ const FormDialog = ({
                 onChange={handleChange}
                 onBlur={handleBlur}
                 error={Boolean(touched.name && errors.name)}
-                // helperText={touched.name && errors.name}
                 sx={{ marginBottom: 2 }}
               />
               <TextField
-                autoFocus
                 id="phone"
                 label="Phone"
                 type="text"
@@ -151,48 +129,37 @@ const FormDialog = ({
                 value={values.phone}
                 onChange={handleChange}
                 onBlur={handleBlur}
-                error={Boolean(touched.phone && errors.phone)}
-                // helperText={touched.name && errors.name}
                 sx={{ marginBottom: 2 }}
               />
               <TextField
-                autoFocus
                 id="password"
                 label="Password"
-                type="text"
+                type="password"
                 fullWidth
                 variant="standard"
                 value={values.password}
                 onChange={handleChange}
                 onBlur={handleBlur}
-                error={Boolean(touched.password && errors.password)}
-                // helperText={touched.name && errors.name}
                 sx={{ marginBottom: 2 }}
               />
 
               <h4>Roles</h4>
-              {rolesList.map((role: any) => (
+
+              {rolesList?.map((role: any) => (
                 <FormControlLabel
-                  key={role}
+                  key={role.id}
                   control={
                     <Checkbox
-                      checked={values.roles.includes(role)}
-                      onChange={() => handleRoleToggle(role)}
+                      checked={values.rolesId.includes(role.id)}
+                      onChange={() =>
+                        handleRoleToggle(role.id, setFieldValue, values.rolesId)
+                      }
                     />
                   }
-                  label={role}
+                  label={role.role}
                 />
               ))}
-              <div>
-                {file && (
-                  <img
-                    key={file?.name}
-                    src={URL.createObjectURL(file)}
-                    alt={file?.name}
-                    width="200"
-                  />
-                )}
-              </div>
+
               <DialogActions>
                 <ButtonGroup>
                   <Button onClick={handleClose}>Cancel</Button>

@@ -27,11 +27,11 @@ const DateTimeFilter: React.FC<DateTimeFilterProps> = ({
       <FormControl sx={{ minWidth: 200 }}>
         <InputLabel>Date Filter</InputLabel>
         <Select value={dateFilter} onChange={handleFilterChange}>
+          <MenuItem value="range">All</MenuItem>
           <MenuItem value="today">Today</MenuItem>
           <MenuItem value="yesterday">Yesterday</MenuItem>
           <MenuItem value="thisWeek">This Week</MenuItem>
           <MenuItem value="thisMonth">This Month</MenuItem>
-          <MenuItem value="range">Custom Date Range</MenuItem>
         </Select>
       </FormControl>
     </Box>

@@ -87,6 +87,7 @@ const CompleteDashboard: React.FC = () => {
             <MenuItem value="yesterday">Yesterday</MenuItem>
             <MenuItem value="thisWeek">This Week</MenuItem>
             <MenuItem value="thisMonth">This Month</MenuItem>
+            <MenuItem value="all">All</MenuItem>
           </Select>
         </FormControl>
         {loading ? (

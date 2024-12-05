@@ -16,7 +16,9 @@ export const getAllEvent = async () => {
 };
 
 export const createEvent = async (data: any) => {
-  const response = await axios.post(`${api}signup`, data, {
+  console.log("these is the data+++++++++++++++++++++++++++++++++++++++");
+  console.log(data);
+  const response = await axios.post(`${api}/`, data, {
     headers: {
       "Content-Type": "application/json",
       authtoken: `${token}`,
@@ -26,18 +28,21 @@ export const createEvent = async (data: any) => {
 };
 
 export const updateEvent = async (id: any, data: any) => {
-  console.log(" Approve User ", id);
-  const response = await axios.put(`${api}approve/${id}`, {
+  console.log("these is the data ==============");
+  console.log(data);
+  console.log("these is the id =", data?.id);
+  console.log("these is the id =", id);
+
+  const response = await axios.put(`${api}/${id}`, data, {
     headers: {
       "Content-Type": "application/json",
       authtoken: `${token}`,
     },
   });
-  console.log(" Approve Respone ", response);
   return response.data;
 };
 export const deleteEvent = async (id: any) => {
-  const response = await axios.delete(`${api}delete/${id}`, {
+  const response = await axios.delete(`${api}/${id}`, {
     headers: {
       "Content-Type": "application/json",
       authtoken: `${token}`,

@@ -16,7 +16,7 @@ export const getAllEmployers = async () => {
 };
 
 export const createEmployer = async (data: any) => {
-  const response = await axios.post(`${api}signup`, data, {
+  const response = await axios.post(`${api}`, data, {
     headers: {
       "Content-Type": "application/json",
       authtoken: `${token}`,
@@ -26,7 +26,7 @@ export const createEmployer = async (data: any) => {
 };
 
 export const updateEmployer = async (id: any, data: any) => {
-  const response = await axios.put(`${api}approve/${id}`, {
+  const response = await axios.put(`${api}${id}`, data, {
     headers: {
       "Content-Type": "application/json",
       authtoken: `${token}`,
@@ -36,7 +36,7 @@ export const updateEmployer = async (id: any, data: any) => {
   return response.data;
 };
 export const deleteEmployer = async (id: any) => {
-  const response = await axios.delete(`${api}delete/${id}`, {
+  const response = await axios.delete(`${api}${id}`, {
     headers: {
       "Content-Type": "application/json",
       authtoken: `${token}`,

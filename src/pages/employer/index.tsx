@@ -13,9 +13,9 @@ const Employers = () => {
     employer,
     isLoading,
     error,
-    deleteCategoryMutation,
-    createCategoryMutation,
-    updateCategoryMutation,
+    createEmployerMutation,
+    updateEmployerMutation,
+    deleteEmployerMutation,
   } = useEmployer();
   const [selectedCategory, setSelectedCategory] = useState<any>(null);
   const [open, setOpen] = useState(false);
@@ -70,18 +70,23 @@ const Employers = () => {
           setOpen(false);
           setSelectedCategory(null);
         }}
-        handleAdd={createCategoryMutation}
+        handleAdd={createEmployerMutation}
         selectedCategory={selectedCategory}
-        handleEdit={updateCategoryMutation}
+        handleEdit={updateEmployerMutation}
         setSelectedCategory={setSelectedCategory}
-        rolesList={["Admin", "Editor", "Viewer"]}
+        // rolesList={["Admin", "Manager", "Employer"]}
+        rolesList={[
+          { id: 1, role: "Admin" },
+          { id: 2, role: "Manager" },
+          { id: 3, role: "Employer" },
+        ]}
       />
 
       <ConfirmModal
         open={openConfirm}
         handleClose={() => setOpenConfirm(false)}
         handleConfirm={() => {
-          deleteCategoryMutation(selectedCategory.id);
+          deleteEmployerMutation(selectedCategory.id);
           setOpenConfirm(false);
         }}
         title="Delete Employers"

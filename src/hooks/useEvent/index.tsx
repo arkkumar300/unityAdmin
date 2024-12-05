@@ -27,11 +27,11 @@ export const EventProvider = ({ children }: any) => {
   });
 
   const { mutate: updateEventMutation } = useMutation(
-    (data: any) => updateEvent(data.id, data),
+    (data: any) => updateEvent(data?.id, data),
     {
       onSuccess: () => {
         queryClient.invalidateQueries("events");
-        showNotification("News updated successfully", "success");
+        showNotification("Event updated successfully", "success");
       },
 
       onError: (error: any) => {

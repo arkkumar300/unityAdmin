@@ -23,7 +23,7 @@ export const EmployerProvider = ({ children }: any) => {
   const { mutate: createEmployerMutation } = useMutation(createEmployer, {
     onSuccess: () => {
       queryClient.invalidateQueries("employer");
-      showNotification("News created successfully", "success");
+      showNotification("Employer created successfully", "success");
     },
 
     onError: (error: any) => {
@@ -36,7 +36,7 @@ export const EmployerProvider = ({ children }: any) => {
     {
       onSuccess: () => {
         queryClient.invalidateQueries("employer");
-        showNotification("User updated successfully", "success");
+        showNotification("Employer updated successfully", "success");
       },
 
       onError: (error: any) => {
@@ -48,7 +48,7 @@ export const EmployerProvider = ({ children }: any) => {
   const { mutate: deleteEmployerMutation } = useMutation(deleteEmployer, {
     onSuccess: () => {
       queryClient.invalidateQueries("employer");
-      showNotification("News deleted successfully", "success");
+      showNotification("Employer deleted successfully", "success");
     },
 
     onError: (error: any) => {

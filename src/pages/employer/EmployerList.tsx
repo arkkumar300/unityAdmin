@@ -40,6 +40,9 @@ const EmployersView = ({
           item.Roles.map((role: any) => role.role).join(", ") || "No roles",
         createdAt: `${new Date(item?.createdAt)}`.slice(0, 25),
         updatedAt: `${new Date(item?.updatedAt)}`.slice(0, 25),
+        rolesId: item.Roles.length
+          ? item.Roles.map((role: any) => role.id)
+          : [],
       };
     }) || [];
 

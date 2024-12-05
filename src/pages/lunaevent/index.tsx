@@ -6,15 +6,16 @@ import FormDialog from "./CategoryModal";
 import { AddCircleRounded } from "@mui/icons-material";
 import ConfirmModal from "../../components/ConfirmModal";
 import EventsView from "./EventList";
+import { create } from "domain";
 
 const LunarEvents = () => {
   const {
     events,
     isLoading,
     error,
-    deleteCategoryMutation,
-    createCategoryMutation,
-    updateCategoryMutation,
+    deleteEventMutation,
+    createEventMutation,
+    updateEventMutation,
   } = useEvent();
   const [selectedCategory, setSelectedCategory] = useState<any>(null);
   const [open, setOpen] = useState(false);
@@ -69,15 +70,15 @@ const LunarEvents = () => {
           setOpen(false);
           setSelectedCategory(null);
         }}
-        handleAdd={createCategoryMutation}
+        handleAdd={createEventMutation}
         selectedCategory={selectedCategory}
-        handleEdit={updateCategoryMutation}
+        handleEdit={updateEventMutation}
       />
       <ConfirmModal
         open={openConfirm}
         handleClose={() => setOpenConfirm(false)}
         handleConfirm={() => {
-          deleteCategoryMutation(selectedCategory.id);
+          deleteEventMutation(selectedCategory.id);
           setOpenConfirm(false);
         }}
         title="Delete Event"
@@ -88,7 +89,7 @@ const LunarEvents = () => {
 
       <EventsView
         events={events}
-        setSelectedEvent={setSelectedCategory}
+        setSelectedCategory={setSelectedCategory}
         setOpen={setOpen}
         setOpenConfirm={setOpenConfirm}
       />

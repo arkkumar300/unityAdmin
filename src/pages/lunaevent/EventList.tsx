@@ -170,7 +170,7 @@ import { useTheme } from "@mui/system";
 
 const EventsView = ({
   events,
-  setSelectedEvent,
+  setSelectedCategory,
   setOpen,
   setOpenConfirm,
 }: any) => {
@@ -200,22 +200,22 @@ const EventsView = ({
     {
       field: "date",
       headerName: "Event Date",
-      width: 200,
+      width: 280,
     },
     {
       field: "createdAt",
       headerName: "Created At",
-      width: 250,
+      width: 280,
     },
     {
       field: "actions",
       headerName: "Actions",
-      width: 150,
+      width: 280,
       renderCell: (params: any) => (
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
           <IconButton
             onClick={() => {
-              setSelectedEvent(params.row);
+              setSelectedCategory(params.row);
               setOpen(true);
             }}
           >
@@ -223,15 +223,15 @@ const EventsView = ({
           </IconButton>
           <IconButton
             onClick={() => {
-              setSelectedEvent(params.row);
+              setSelectedCategory(params.row);
               setOpenConfirm(true);
             }}
           >
             <DeleteForeverRounded />
           </IconButton>
-          <IconButton component={Link} to={`/events/${params.row.id}`}>
+          {/* <IconButton component={Link} to={`/events/${params.row.id}`}>
             <VisibilityRounded />
-          </IconButton>
+          </IconButton> */}
         </Box>
       ),
     },
