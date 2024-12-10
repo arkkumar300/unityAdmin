@@ -1,5 +1,7 @@
 import * as React from "react";
 import { styled } from "@mui/material/styles";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+
 import {
   Grid,
   Card,
@@ -18,6 +20,11 @@ import {
   TableContainer,
   TableHead,
   Table,
+  InputLabel,
+  FormControl,
+  Select,
+  MenuItem,
+  SelectChangeEvent,
 } from "@mui/material";
 import { Box } from "@mui/system";
 import { useTheme } from "@mui/material/styles";
@@ -38,6 +45,7 @@ import DialogTitle from "@mui/material/DialogTitle";
 import { toast, ToastContainer } from "react-toastify"; // Import react-toastify components and CSS
 import "react-toastify/dist/ReactToastify.css"; // Import react-toastify CSS
 import { Bar } from "react-chartjs-2";
+
 import {
   Chart as ChartJS,
   CategoryScale, // Register this for the "category" scale
@@ -47,6 +55,7 @@ import {
   Tooltip,
   Legend,
 } from "chart.js";
+import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 const api = import.meta.env.VITE_API_URL;
 const url = `${api}user/`;
 
@@ -78,6 +87,10 @@ const CategoryInfo = ({ category }: any) => {
   const [selectedTimeRange, setSelectedTimeRange] = useState("today");
   const [completedTestsToday, setCompletedTestsToday] = useState<any[]>([]);
   const [completedTestsAll, setCompletedTestsAll] = useState<any[]>([]);
+  const [dateRange, setDateRange] = useState("all");
+  const [startDate, setStartDate] = useState<Date | null>(null);
+  const [endDate, setEndDate] = useState<Date | null>(null);
+  const [value, setValue] = React.useState<Date | null>(null);
 
   const [loading, setLoading] = useState(false);
 
@@ -96,6 +109,9 @@ const CategoryInfo = ({ category }: any) => {
     Legend
   );
 
+  const handleDateRangeChange = (event: SelectChangeEvent<string>) => {
+    setDateRange(event.target.value as string);
+  };
   const fetchCompletedTestsToday = async (datefilter: string) => {
     setLoading(true);
     try {
@@ -140,7 +156,7 @@ const CategoryInfo = ({ category }: any) => {
     setLoading(true);
     try {
       const response = await axios.get(
-        `${url}test/complete/${category?.id}/all`,
+        `${url}test/complete/${category?.id}/${dateRange}`,
         {
           headers: {
             "Content-Type": "application/json",
@@ -180,8 +196,8 @@ const CategoryInfo = ({ category }: any) => {
   // UseEffect for fetching completed tests
   useEffect(() => {
     fetchCompletedTestsToday(selectedTimeRange);
-    fetchCompletedTestsAll(selectedTimeRange);
-  }, [selectedTimeRange]);
+    fetchCompletedTestsAll(dateRange);
+  }, [selectedTimeRange, dateRange]);
   // Prepare data for the bar chart
   const barData = {
     labels: Object.keys(completedTestsAll).map(
@@ -613,75 +629,145 @@ const CategoryInfo = ({ category }: any) => {
               <Divider />
               {category?.status == "1" && (
                 <CardContent>
-                  <Grid container spacing={3} alignItems="center">
-                    {/* First Table */}
-                    <Grid item xs={12} md={3}>
-                      {loading ? (
-                        <Typography>Loading...</Typography>
-                      ) : (
-                        <TableContainer>
-                          <Table>
-                            <TableHead>
-                              <TableRow>
-                                <TableCell>Test Type</TableCell>
-                                <TableCell align="right">
-                                  Count (Today)
-                                </TableCell>
-                              </TableRow>
-                            </TableHead>
-                            <TableBody>
-                              {Object.values(completedTestsToday).map(
-                                (test: any) => (
-                                  <TableRow key={test.testName}>
-                                    <TableCell>{test.testName}</TableCell>
-                                    <TableCell align="right">
-                                      {test.testCount}
-                                    </TableCell>
-                                  </TableRow>
-                                )
-                              )}
-                            </TableBody>
-                          </Table>
-                        </TableContainer>
-                      )}
-                    </Grid>
-                    {/* Bar Graph */}
-                    <Grid item xs={12} md={6}>
-                      {loading ? (
-                        <Typography>Loading Chart...</Typography>
-                      ) : (
-                        <Bar data={barData} options={barOptions} />
-                      )}
-                    </Grid>
-                    {/* Second Table */}
-                    <Grid item xs={12} md={3}>
-                      {loading ? (
-                        <Typography>Loading...</Typography>
-                      ) : (
-                        <TableContainer>
-                          <Table>
-                            <TableHead>
-                              <TableRow>
-                                <TableCell>Test Type</TableCell>
-                                <TableCell align="right">Count (All)</TableCell>
-                              </TableRow>
-                            </TableHead>
-                            <TableBody>
-                              {Object.values(completedTestsAll).map(
-                                (test: any) => (
-                                  <TableRow key={test.name}>
-                                    <TableCell>{test.testName}</TableCell>
-                                    <TableCell align="right">
-                                      {test.testCount}
-                                    </TableCell>
-                                  </TableRow>
-                                )
-                              )}
-                            </TableBody>
-                          </Table>
-                        </TableContainer>
-                      )}
-                    </Grid>
+                  <Grid item xs={12}>
+                    <Card sx={{ height: "100%" }} variant="outlined">
+                      <CardHeader title="Test Results" />
+                      <Divider />
+                      <CardContent>
+                        <LocalizationProvider dateAdapter={AdapterDateFns}>
+                          <Grid container spacing={2} alignItems="center">
+                            <Grid item xs={12} md={4}>
+                              <FormControl fullWidth>
+                                <InputLabel id="date-range-label">
+                                  Date Range
+                                </InputLabel>
+                                <Select
+                                  labelId="date-range-label"
+                                  value={dateRange}
+                                  onChange={handleDateRangeChange}
+                                  label="Date Range"
+                                >
+                                  <MenuItem value="all">All Time</MenuItem>
+                                  <MenuItem value="today">Today</MenuItem>
+                                  <MenuItem value="yesterday">
+                                    Yesterday
+                                  </MenuItem>
+                                  <MenuItem value="thisWeek">
+                                    This Week
+                                  </MenuItem>
+                                  <MenuItem value="thisMonth">
+                                    This Month
+                                  </MenuItem>
+                                  <MenuItem value="dateRange">
+                                    Custom Range
+                                  </MenuItem>
+                                </Select>
+                              </FormControl>
+                            </Grid>
+                            {dateRange === "dateRange" && (
+                              <>
+                                <Grid item xs={12} md={4}>
+                                  <DatePicker
+                                    label="Select Date"
+                                    value={value}
+                                    onChange={(newValue) => setValue(newValue)}
+                                    renderInput={(params) => (
+                                      <TextField {...params} />
+                                    )}
+                                  />
+                                </Grid>
+                                <Grid item xs={12} md={4}>
+                                  <DatePicker
+                                    label="Select Date"
+                                    value={value}
+                                    onChange={(newValue) => setValue(newValue)}
+                                    renderInput={(params) => (
+                                      <TextField {...params} />
+                                    )}
+                                  />
+                                </Grid>
+                              </>
+                            )}
+                          </Grid>
+                        </LocalizationProvider>
+                        <Grid container spacing={3} alignItems="center">
+                          {/* Today's Tests Table */}
+                          <Grid item xs={12} md={3}>
+                            {loading ? (
+                              <Typography>Loading...</Typography>
+                            ) : (
+                              <TableContainer>
+                                <Table>
+                                  <TableHead>
+                                    <TableRow>
+                                      <TableCell>Test Type</TableCell>
+                                      <TableCell align="right">
+                                        Count (Today)
+                                      </TableCell>
+                                    </TableRow>
+                                  </TableHead>
+                                  <TableBody>
+                                    {completedTestsToday.map((test: any) => (
+                                      <TableRow key={test.testName}>
+                                        <TableCell>{test.testName}</TableCell>
+                                        <TableCell align="right">
+                                          {test.testCount}
+                                        </TableCell>
+                                      </TableRow>
+                                    ))}
+                                  </TableBody>
+                                </Table>
+                              </TableContainer>
+                            )}
+                          </Grid>
+                          {/* Bar Graph */}
+                          <Grid item xs={12} md={6}>
+                            {loading ? (
+                              <Typography>Loading Chart...</Typography>
+                            ) : (
+                              <Bar data={barData} options={barOptions} />
+                            )}
+                          </Grid>
+                          {/* All Tests Table */}
+                          <Grid item xs={12} md={3}>
+                            {loading ? (
+                              <Typography>Loading...</Typography>
+                            ) : (
+                              <TableContainer>
+                                <Table>
+                                  <TableHead>
+                                    <TableRow>
+                                      <TableCell>Test Type</TableCell>
+                                      <TableCell align="right">
+                                        Count (All)
+                                      </TableCell>
+                                    </TableRow>
+                                  </TableHead>
+                                  <TableBody>
+                                    {completedTestsAll.map((test: any) => (
+                                      <TableRow key={test.testName}>
+                                        <TableCell>{test.testName}</TableCell>
+                                        <TableCell align="right">
+                                          {`${test.testCount}${
+                                            dateRange === "custom"
+                                              ? `$${moment(startDate).format(
+                                                  "YYYY-MM-DD"
+                                                )}$${moment(endDate).format(
+                                                  "YYYY-MM-DD"
+                                                )}`
+                                              : ""
+                                          }`}
+                                        </TableCell>
+                                      </TableRow>
+                                    ))}
+                                  </TableBody>
+                                </Table>
+                              </TableContainer>
+                            )}
+                          </Grid>
+                        </Grid>
+                      </CardContent>
+                    </Card>
                   </Grid>
                 </CardContent>
               )}
