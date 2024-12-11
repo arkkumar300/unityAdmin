@@ -241,11 +241,43 @@ const CategoryInfo = ({ category }: any) => {
     setOpen(false);
   };
 
+  // const handleApprove = () => {
+  //   setOpen(false); // Close the dialog
+  //   console.log(" Before API Call ", category?.id, token);
+  //   axios
+  //     .put(`${url}approve/${category?.id}`, null, {
+  //       headers: {
+  //         authtoken: `${token}`,
+  //       },
+  //     })
+  //     .then((response) => {
+  //       // Handle success
+  //       console.log(" Item approved:", response.data);
+  //       toast.success("User approved successfully", {
+  //         position: "top-right",
+  //         autoClose: 3000, // Auto-close the notification after 3 seconds
+  //       });
+  //       // You can add more logic here, such as updating your UI
+  //     })
+  //     .catch((error) => {
+  //       // Handle error
+  //       console.log(
+  //         "these is error for daneil 99999999999999999999999999999999999999999999 ",
+  //         error
+  //       );
+  //       console.error("Error approving item:", error);
+  //       toast.error("Error approving User ", {
+  //         position: "top-right",
+  //         autoClose: 3000,
+  //       });
+  //     });
+  // };
+
   const handleApprove = () => {
     setOpen(false); // Close the dialog
     console.log(" Before API Call ", category?.id, token);
     axios
-      .put(`${url}approve/${category?.id}`, null, {
+      .put(`${url}user/approve/${category?.id}`, null, {
         headers: {
           authtoken: `${token}`,
         },
@@ -268,7 +300,6 @@ const CategoryInfo = ({ category }: any) => {
         });
       });
   };
-
   return (
     <PageView title="User Detail" backPath="/users">
       <Container maxWidth="lg">
