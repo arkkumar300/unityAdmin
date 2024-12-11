@@ -5,6 +5,5 @@
       "use": "@vercel/node"
     }
   ],
-
   "routes": [{ "handle": "filesystem" }]
 }
