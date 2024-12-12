@@ -93,6 +93,7 @@ const CategoryInfo = ({ category }: any) => {
   const [value, setValue] = React.useState<Date | null>(null);
 
   const [loading, setLoading] = useState(false);
+  const [isCustomRange, setIsCustomRange] = useState(false);
 
   const api = import.meta.env.VITE_API_URL;
   const url = `${api}`;
@@ -111,6 +112,7 @@ const CategoryInfo = ({ category }: any) => {
 
   const handleDateRangeChange = (event: SelectChangeEvent<string>) => {
     setDateRange(event.target.value as string);
+    setIsCustomRange((event.target.value as string) === "dateRange");
   };
   const fetchCompletedTestsToday = async (datefilter: string) => {
     setLoading(true);
@@ -192,7 +194,52 @@ const CategoryInfo = ({ category }: any) => {
       setLoading(false);
     }
   };
+  const handleDateRangeSubmit = async () => {
+    if (startDate && endDate) {
+      // fetchCompletedTestsAll(`${startDate} & ${endDate}`);
 
+      setLoading(true);
+      try {
+        const response = await axios.get(
+          `${url}test/complete/${category?.id}/${startDate} & ${endDate}`,
+          {
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
+        // Step 1: Extract test names and their counts
+        const result: Result = response?.data.result || {};
+
+        // Map over the entries
+        const testArray = Object.entries(result).map(
+          ([testName, testResults]: [string, any[]]) => ({
+            testName,
+            testCount: testResults.length, // Calculate the length of each test array
+          })
+        );
+
+        // Calculate the total count
+        const totalTestCount = testArray.reduce(
+          (sum, test) => sum + test.testCount,
+          0
+        );
+
+        testArray.push({
+          testName: "Total",
+          testCount: totalTestCount,
+        });
+
+        setCompletedTestsAll(Object.values(testArray));
+      } catch (error) {
+        console.error("Error fetching completed tests:", error);
+      } finally {
+        setLoading(false);
+      }
+    } else {
+      alert("Please select both start and end dates.");
+    }
+  };
   // UseEffect for fetching completed tests
   useEffect(() => {
     fetchCompletedTestsToday(selectedTimeRange);
@@ -240,38 +287,6 @@ const CategoryInfo = ({ category }: any) => {
   const handleCloseDialog = () => {
     setOpen(false);
   };
-
-  // const handleApprove = () => {
-  //   setOpen(false); // Close the dialog
-  //   console.log(" Before API Call ", category?.id, token);
-  //   axios
-  //     .put(`${url}approve/${category?.id}`, null, {
-  //       headers: {
-  //         authtoken: `${token}`,
-  //       },
-  //     })
-  //     .then((response) => {
-  //       // Handle success
-  //       console.log(" Item approved:", response.data);
-  //       toast.success("User approved successfully", {
-  //         position: "top-right",
-  //         autoClose: 3000, // Auto-close the notification after 3 seconds
-  //       });
-  //       // You can add more logic here, such as updating your UI
-  //     })
-  //     .catch((error) => {
-  //       // Handle error
-  //       console.log(
-  //         "these is error for daneil 99999999999999999999999999999999999999999999 ",
-  //         error
-  //       );
-  //       console.error("Error approving item:", error);
-  //       toast.error("Error approving User ", {
-  //         position: "top-right",
-  //         autoClose: 3000,
-  //       });
-  //     });
-  // };
 
   const handleApprove = () => {
     setOpen(false); // Close the dialog
@@ -695,32 +710,51 @@ const CategoryInfo = ({ category }: any) => {
                                 </Select>
                               </FormControl>
                             </Grid>
-                            {dateRange === "dateRange" && (
-                              <>
-                                <Grid item xs={12} md={4}>
+                            {isCustomRange && (
+                              <Grid
+                                container
+                                spacing={2}
+                                alignItems="center"
+                                sx={{ mb: 2, mt: 2, mr: 2 }}
+                              >
+                                <Grid item xs={6} md={4}>
                                   <DatePicker
-                                    label="Select Date"
-                                    value={value}
-                                    onChange={(newValue) => setValue(newValue)}
+                                    label="Start Date"
+                                    value={startDate}
+                                    onChange={(newValue) =>
+                                      setStartDate(newValue)
+                                    }
                                     renderInput={(params) => (
-                                      <TextField {...params} />
+                                      <TextField fullWidth {...params} />
                                     )}
                                   />
                                 </Grid>
-                                <Grid item xs={12} md={4}>
+                                <Grid item xs={6} md={4}>
                                   <DatePicker
-                                    label="Select Date"
-                                    value={value}
-                                    onChange={(newValue) => setValue(newValue)}
+                                    label="End Date"
+                                    value={endDate}
+                                    onChange={(newValue) =>
+                                      setEndDate(newValue)
+                                    }
                                     renderInput={(params) => (
-                                      <TextField {...params} />
+                                      <TextField fullWidth {...params} />
                                     )}
                                   />
                                 </Grid>
-                              </>
+                                <Grid item xs={12}>
+                                  <Button
+                                    variant="contained"
+                                    color="primary"
+                                    onClick={handleDateRangeSubmit}
+                                  >
+                                    Apply
+                                  </Button>
+                                </Grid>
+                              </Grid>
                             )}
                           </Grid>
                         </LocalizationProvider>
+
                         <Grid container spacing={3} alignItems="center">
                           {/* Today's Tests Table */}
                           <Grid item xs={12} md={3}>

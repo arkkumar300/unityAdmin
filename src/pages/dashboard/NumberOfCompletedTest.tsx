@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import axios from "axios";
 import {
   Grid,
@@ -14,13 +14,17 @@ import {
   TableCell,
   TableBody,
   Typography,
+  TextField,
+  Box,
 } from "@mui/material";
 import { SelectChangeEvent } from "@mui/material";
 
-const CompleteDashboard: React.FC = () => {
+const CompleteDashboard = () => {
   const [selectedTimeRange, setSelectedTimeRange] = useState("today");
   const [completedTests, setCompletedTests] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
+  const [startTime, setStartTime] = useState("");
+  const [endTime, setEndTime] = useState("");
 
   const api = import.meta.env.VITE_API_URL;
   const url = `${api}`;
@@ -43,13 +47,11 @@ const CompleteDashboard: React.FC = () => {
         })
       );
 
-      // Step 2: Calculate the total sum of counts
       const totalTestCount = Object.values(response.data.result).reduce(
         (sum: any, count: any) => sum + count,
         0
       );
 
-      // Step 3: Add the final "Total" entry
       testArray.push({
         testName: "Total",
         testCount: totalTestCount,
@@ -62,10 +64,22 @@ const CompleteDashboard: React.FC = () => {
     }
   };
 
-  // UseEffect for fetching completed tests
   useEffect(() => {
-    fetchCompletedTests(selectedTimeRange);
-  }, [selectedTimeRange]);
+    if (selectedTimeRange !== "dataRange") {
+      fetchCompletedTests(selectedTimeRange);
+    } else if (startTime && endTime) {
+      fetchCompletedTests(`${startTime}&${endTime}`);
+    }
+  }, [selectedTimeRange, startTime, endTime]);
+
+  const handleTimeRangeChange = (event: SelectChangeEvent<string>) => {
+    const newValue = event.target.value;
+    setSelectedTimeRange(newValue);
+    if (newValue !== "dataRange") {
+      setStartTime("");
+      setEndTime("");
+    }
+  };
 
   return (
     <Grid item xs={12} md={4}>
@@ -75,21 +89,35 @@ const CompleteDashboard: React.FC = () => {
         </Typography>
         <FormControl fullWidth sx={{ mb: 2 }}>
           <InputLabel>Time Range</InputLabel>
-          <Select
-            value={selectedTimeRange}
-            onChange={(event: SelectChangeEvent<string>) => {
-              const newTimeRange = event.target.value;
-              setSelectedTimeRange(newTimeRange);
-              fetchCompletedTests(newTimeRange);
-            }}
-          >
+          <Select value={selectedTimeRange} onChange={handleTimeRangeChange}>
             <MenuItem value="today">Today</MenuItem>
             <MenuItem value="yesterday">Yesterday</MenuItem>
             <MenuItem value="thisWeek">This Week</MenuItem>
             <MenuItem value="thisMonth">This Month</MenuItem>
             <MenuItem value="all">All</MenuItem>
+            <MenuItem value="dataRange">Date Range</MenuItem>
           </Select>
         </FormControl>
+        {selectedTimeRange === "dataRange" && (
+          <Box sx={{ display: "flex", gap: 2, mb: 2 }}>
+            <TextField
+              label="Start Time"
+              type="datetime-local"
+              value={startTime}
+              onChange={(e) => setStartTime(e.target.value)}
+              InputLabelProps={{ shrink: true }}
+              fullWidth
+            />
+            <TextField
+              label="End Time"
+              type="datetime-local"
+              value={endTime}
+              onChange={(e) => setEndTime(e.target.value)}
+              InputLabelProps={{ shrink: true }}
+              fullWidth
+            />
+          </Box>
+        )}
         {loading ? (
           <Typography>Loading...</Typography>
         ) : (
