@@ -20,7 +20,7 @@ import {
   CardMedia,
   Typography,
 } from "@mui/material";
-import { useNavigate,Link } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { useTheme } from "@mui/system";
 const CategoriesView = ({
   categories,
@@ -34,50 +34,50 @@ const CategoriesView = ({
   console.log(" Categories  : ", categories?.result);
   const rows: GridRowsProp = categories?.result?.map((item: any) => {
     return {
-          id: item.id,
-          title: item.title,
-          description: item.description,
-          thumbnail: item?.thumbnail,
-          createdAt: `${new Date(item?.createdAt)}`.slice(0,25)
-        };
+      id: item.id,
+      title: item.title,
+      description: item.description,
+      thumbnail: item?.thumbnail,
+      createdAt: `${new Date(item?.createdAt)}`.slice(0, 25),
+    };
   });
 
   const columns: GridColDef[] = [
-  {
-            field: "createdAt",
-            headerName: "Date",
-            width: 200,
-    },
-        {
-            field: "id",
-            headerName: "ID",
-            width: 50,
-        },
     {
-            field: "title",
-            headerName: "Heading",
-            width: 150,
-        },
-        {
-            field: "description",
-            headerName: "Description",
-            width: 350,
-            renderCell:(params:any)=>{
-              const {row} = params;
-              return (
-                <>
-                <Typography
-                  variant="body2"
-                  color="textPrimary"
-                  gutterBottom
-                  dangerouslySetInnerHTML={{
-                    __html: row?.description,
-                  }}
-                />
-                </>
-              );
-            }
-        },
+      field: "createdAt",
+      headerName: "Date",
+      width: 200,
+    },
+    {
+      field: "id",
+      headerName: "ID",
+      width: 50,
+    },
+    {
+      field: "title",
+      headerName: "Heading",
+      width: 150,
+    },
+    {
+      field: "description",
+      headerName: "Description",
+      width: 350,
+      renderCell: (params: any) => {
+        const { row } = params;
+        return (
+          <>
+            <Typography
+              variant="body2"
+              color="textPrimary"
+              gutterBottom
+              dangerouslySetInnerHTML={{
+                __html: row?.description,
+              }}
+            />
+          </>
+        );
+      },
+    },
     {
       field: "thumbnail",
       headerName: "Image",
@@ -102,7 +102,7 @@ const CategoriesView = ({
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
           <IconButton
             onClick={() => {
-              setSelectedCategory(params.row);
+              setSelectedCategory(params?.row);
               setOpen(true);
             }}
           >
@@ -116,8 +116,8 @@ const CategoriesView = ({
           >
             <DeleteForeverRounded />
           </IconButton>
-           <IconButton component={Link} to={`${params.row.id}`}>
-              <VisibilityRounded />
+          <IconButton component={Link} to={`${params.row.id}`}>
+            <VisibilityRounded />
           </IconButton>
         </Box>
       ),
@@ -126,7 +126,10 @@ const CategoriesView = ({
 
   return (
     <Container maxWidth="lg">
-      <Paper sx={{ background: theme.palette.background.paper }} variant="outlined">
+      <Paper
+        sx={{ background: theme.palette.background.paper }}
+        variant="outlined"
+      >
         <DataGrid
           rows={rows}
           columns={columns}
