@@ -46,7 +46,7 @@ function CombinedComponent() {
                 <ForumProvider>
                   <CategoryProvider>
                     <ProductProvider>
-                      <DiscountProvider>
+                      {/* <DiscountProvider> */}
                         <OrderProvider>
                           <CustomerProvider>
                             <SalesProvider>
@@ -62,7 +62,7 @@ function CombinedComponent() {
                             </SalesProvider>
                           </CustomerProvider>
                         </OrderProvider>
-                      </DiscountProvider>
+                      {/* </DiscountProvider> */}
                     </ProductProvider>
                   </CategoryProvider>
                 </ForumProvider>

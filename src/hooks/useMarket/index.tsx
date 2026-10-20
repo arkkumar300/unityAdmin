@@ -20,7 +20,7 @@ export const MarketProvider = ({ children }: any) => {
 
   const { data: report } = useQuery("report", getAllReport);
 
-  const { data: reportByWeek } = useQuery("reportByWeek", getReportByWeek);
+  // const { data: reportByWeek } = useQuery("reportByWeek", getReportByWeek);
 
   const { mutate: createSaleMutation } = useMutation(createSale, {
     onSuccess: () => {
@@ -63,7 +63,7 @@ export const MarketProvider = ({ children }: any) => {
     report,
     isLoading,
     error,
-    reportByWeek,
+    // reportByWeek,
     createSaleMutation,
     updateSaleMutation,
     deleteSaleMutation,

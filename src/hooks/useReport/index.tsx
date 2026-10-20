@@ -21,14 +21,14 @@ export const ReportsProvider = ({ children }: any) => {
 
   const { data: report } = useQuery("report", getAllReportWithLab);
 
-  const { data: reportByWeek } = useQuery("reportByWeek", getReportByWeek);
+  // const { data: reportByWeek } = useQuery("reportByWeek", getReportByWeek);
 
   const value = {
     salesReport,
     report,
     isLoading,
     error,
-    reportByWeek,
+    // reportByWeek,
   };
 
   return (
