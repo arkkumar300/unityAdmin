@@ -74,9 +74,9 @@ const FormDialog = ({
     }
   };
 
+  console.log("selectedSales", selectedSales);
   useEffect(() => {
     async function fetchProblems() {
-      console.log("Method Called ", url);
       const response = await fetch(`${url}/problem`, {
         headers: {
           "Content-Type": "application/json",
@@ -98,7 +98,7 @@ const FormDialog = ({
         <Formik
           initialValues={{
             id: selectedSales?.id || "",
-            name: selectedSales?.name || "",
+            name: selectedSales?.treatment || "",
             description: selectedSales?.description || "",
             images: selectedSales?.images || "",
             problemId: selectedSales?.problemId || "",

@@ -47,7 +47,7 @@ type FormDialogProps = {
   open: boolean;
   handleClose: () => void;
   handleAdd: (values: any) => void;
-  handleEdit: (id:string,values: any) => void;
+  handleEdit: (values: any) => void;
   selectedOrder?: any;
   setSelectedOrder?: any;
 };
@@ -65,9 +65,8 @@ const FormDialog = ({
     title: Yup.string().required(" Title is Required"),
     url: Yup.string().required(" Url is Required")
   });
-  console.log("rrr::",selectedOrder.id)
   const initialValues = {
-    // id: selectedOrder ? selectedOrder.id : "",
+    id: selectedOrder ? selectedOrder.id : "",
     title: selectedOrder ? selectedOrder.title : "",
     description: selectedOrder ? selectedOrder.description : "",
     topicId: selectedOrder ? selectedOrder.topicId : "",
@@ -130,7 +129,7 @@ const FormDialog = ({
           onSubmit={(values, { setSubmitting, resetForm }) => {
             console.log(" Selected  Video : ", selectedOrder)
             if (selectedOrder) {
-              handleEdit(selectedOrder.id,values);
+              handleEdit(values);
               resetForm();
               handleClose();
             } else {

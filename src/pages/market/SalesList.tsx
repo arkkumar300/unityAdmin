@@ -1,36 +1,7 @@
-import {
-    DataGrid,
-    GridRowsProp,
-    GridColDef,
-    GridToolbar,
-} from "@mui/x-data-grid";
-import {
-    DeleteForeverRounded,
-    EditRounded,
-    VisibilityRounded,
-} from "@mui/icons-material";
+import {DataGrid,GridRowsProp,GridColDef,GridToolbar} from "@mui/x-data-grid";
+import {DeleteForeverRounded,EditRounded,VisibilityRounded} from "@mui/icons-material";
 import { AddCircleRounded } from "@mui/icons-material";
-import {
-  Box,
-  IconButton,
-  Container,
-  Grid,
-  Typography,
-  Chip,
-  Button,
-  Paper,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-  TextField,
-  Table,
-  TableHead,
-  TableBody,
-  TableRow,
-  TableContainer,
-  TableCell,
-} from "@mui/material";
+import {Box,IconButton,Container,Grid,Typography,Chip,Button,Paper,Dialog,DialogTitle,DialogContent,DialogActions,TextField,Table,TableHead,TableBody,TableRow,TableContainer,TableCell} from "@mui/material";
 import { FormControl, InputLabel, MenuItem, Select } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
 import Slider from "react-slick";
@@ -38,16 +9,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import AddCircleRoundedIcon from "@mui/icons-material/AddCircleRounded";
 import React from "react";
-
-import { 
-  colors, 
-  Card,
-    CardContent,
-  CardMedia,
-  Snackbar,
-DialogContentText
-} from "@mui/material"; 
-
+import { colors, Card,CardContent,CardMedia,Snackbar,DialogContentText} from "@mui/material"; 
 import { useTheme } from "@mui/system";
 import { Link } from "react-router-dom";
 import { makeStyles } from '@material-ui/core/styles';
@@ -58,7 +20,7 @@ import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import { useLocation } from "react-router-dom";
+import { useLocation,useSearchParams } from "react-router-dom";
 
 const api = import.meta.env.VITE_API_URL; 
 const url = `${api}treatment`; 
@@ -149,11 +111,12 @@ const SalesView = ({
   setOpenConfirm,
 }: any) => {
   const location = useLocation();
+  let [searchParams, setSearchParams] = useSearchParams();
+  const statusParam = searchParams.get("status");
 
   const classes = useStyles(); // Assign the classes object to a variable
   const [openZone, setOpenZone] = useState(false);
   const [zoneName, setZoneName] = useState("");
-  var selectedMarketId = location.pathname.split("/")[3];
   const [selectedZoneId, setSelectedZoneId] = useState<string>("");
   var selectedMarket = location.pathname.split("/")[3];
   const [marketTable, setMarketTable] = useState([
@@ -165,7 +128,6 @@ const SalesView = ({
     setSelectedDate(date);
     console.log(" Date Change ", selectedZoneId);
     await handleZoneClick2(selectedZoneId, date);
-    console.log("ENDDDDD");
   };
   const handleClickOpen = () => {
     setOpenZone(true);
@@ -244,6 +206,7 @@ const SalesView = ({
   };
   const [allZones, setAllZone] = useState([{ id: "", name: "" }]);
   useEffect(() => {
+    
     async function fetchTopic() {
       const response = await fetch(
         `${api}market/find/market/${selectedMarket}`,
@@ -258,7 +221,7 @@ const SalesView = ({
       setAllZone(data?.result);
     }
     fetchTopic();
-  }, []);
+  }, [selectedMarket]);
 
   const handleAddZone = () => {
     // Send a POST request with the entered name
@@ -400,7 +363,7 @@ const SalesView = ({
 
   const handleAddData = (count: Number) => {
     var newData = [];
-    for (let i = 0; i < count; i++) {
+    for (let i = 0; i < Number(count); i++) {
       newData.push({ count: "", rate: 0.0 });
     }
     setData(newData);

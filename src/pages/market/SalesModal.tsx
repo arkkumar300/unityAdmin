@@ -71,8 +71,6 @@ const FormDialog = ({
       }
   };
 
-
-
    useEffect(() => {
         async function fetchProblems() {
             console.log("Method Called ", url)

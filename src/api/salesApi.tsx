@@ -6,8 +6,8 @@ const url = `${api}treatment`;
 const token = localStorage.getItem("token");
 
 export const getSales = async () => {
-  console.log(" Get All sales ", `${url}/farmer/all`);
-  const response = await axios.get(`${url}/farmer/all`, {
+  console.log(" Get All sales ", `${url}/`);
+  const response = await axios.get(`${url}/`, {
     headers: {
       "Content-Type": "application/json",
     },
@@ -38,8 +38,40 @@ export const createSale = async (data: any) => {
   return response.data;
 };
 
+export const createFarmer = async (data: any) => {
+  const formData = new FormData();
+  const { images } = data;
+  formData.append("name", data.name);
+  formData.append("description", data.description);
+  formData.append("problemId", data.problemId);
+  images.map((image: any, index: number) => {
+    const val = index + 1;
+    console.log("Index ", val, image);
+    formData.append(`imageUrl${val}`, image);
+  });
+  console.log(" Create Treatment API ", formData);
+  const response = await axios.post(`${url}/farmer`, formData, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+      authtoken: `${token}`,
+    },
+  });
+  console.log(" Response = ", response);
+  return response.data;
+};
+
 export const updateSale = async (id: string, data: any) => {
   const response = await axios.put(`${url}/farmer/${id}`, data, {
+    headers: {
+      "Content-Type": "application/json",
+      authtoken: `${token}`,
+    },
+  });
+  return response.data;
+};
+
+export const updateTreatment = async (id: string, data: any) => {
+  const response = await axios.put(`${url}/${id}`, data, {
     headers: {
       "Content-Type": "application/json",
       authtoken: `${token}`,

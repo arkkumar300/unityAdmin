@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
 import { useQuery, useMutation, useQueryClient } from 'react-query';
-import { getSales, createSale, updateSale, deleteSale, getAllReport, getReportByWeek } from "../../api/salesApi";
+import { getSales, createSale, updateSale, deleteSale, getAllReport, getReportByWeek, updateTreatment } from "../../api/salesApi";
 import { useNotification } from '../useNotification';
 
 export const SalesContext = createContext({} as any);
@@ -30,7 +30,7 @@ export const SalesProvider = ({ children }: any) => {
     });
 
     const { mutate: updateSaleMutation } =
-        useMutation((data: any) => updateSale(data.id, data), {
+        useMutation((data: any) => updateTreatment(data.id, data), {
             onSuccess: () => {
                 queryClient.invalidateQueries('sales');
                 showNotification('Treatment Approved successfully', 'success')

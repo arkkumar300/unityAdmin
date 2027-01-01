@@ -319,35 +319,7 @@ const CustomersView = ({
           {moment(params.value).format("DD MMM YYYY")}
         </Typography>
       ),
-    },
-    {
-      field: "actions",
-      headerName: "Actions",
-      minWidth: 120,
-      renderCell: (params) => {
-        const { row } = params;
-        return (
-          <>
-            <IconButton
-              onClick={() => {
-                setSelectedCustomer(row);
-                handleUpdate(row);
-              }}
-            >
-              <CheckCircleOutlineRounded />
-            </IconButton>
-            <IconButton
-              onClick={() => {
-                setSelectedCustomer(row);
-                setOpenConfirm(true);
-              }}
-            >
-              <DeleteForeverRounded />
-            </IconButton>
-          </>
-        );
-      },
-    },
+    }
   ];
 
   const tankColumns: GridColDef[] = [
@@ -443,8 +415,8 @@ const CustomersView = ({
           autoHeight
           checkboxSelection
           components={{ Toolbar: GridToolbar }}
-        />      
-        </Paper>
+        />
+      </Paper>
     </Container>
   );
 };

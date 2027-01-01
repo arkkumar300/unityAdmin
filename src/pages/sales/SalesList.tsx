@@ -1,40 +1,9 @@
-import {
-  DataGrid,
-  GridRowsProp,
-  GridColDef,
-  GridToolbar,
-} from "@mui/x-data-grid";
-import {
-  DeleteForeverRounded,
-  EditRounded,
-  VisibilityRounded,
-} from "@mui/icons-material";
-import {
-  Box,
-  IconButton,
-  Container,
-  Grid,
-  Typography,
-  Chip,
-  Button,
-  Paper,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-  TextField,
-} from "@mui/material";
+import {DataGrid,GridRowsProp,GridColDef,GridToolbar} from "@mui/x-data-grid";
+import {DeleteForeverRounded,EditRounded,VisibilityRounded} from "@mui/icons-material";
+import {Box,IconButton,Container,Grid,Typography,Chip,Button,Paper,Dialog,DialogTitle,DialogContent,DialogActions,TextField} from "@mui/material";
 import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
 import DeleteIcon from "@mui/icons-material/Delete";
-
-import {
-  colors,
-  Card,
-  CardContent,
-  CardMedia,
-  Snackbar,
-  DialogContentText,
-} from "@mui/material";
+import {colors,Card,CardContent,CardMedia,Snackbar,DialogContentText} from "@mui/material";
 import { useTheme } from "@mui/system";
 import { Link } from "react-router-dom";
 import { makeStyles } from "@material-ui/core/styles";
@@ -105,7 +74,6 @@ const SalesView = ({
 }: any) => {
   let [searchParams, setSearchParams] = useSearchParams();
   const statusParam = searchParams.get("status");
-  console.log("STATUSstatusParam:", statusParam);
 
   const classes = useStyles(); // Assign the classes object to a variable
   const [categories, setCategories] = useState([
@@ -332,7 +300,7 @@ const SalesView = ({
     },
     {
       field: "treatment",
-      headerName: "Treatment",
+      headerName: "Name",
       width: 150,
     },
     {
@@ -352,11 +320,6 @@ const SalesView = ({
       renderCell: (params: any) => {
         return <>{new Date(params.value).toLocaleDateString()}</>;
       },
-    },
-    {
-      field: "user",
-      headerName: "Added By",
-      minWidth: 100,
     },
     {
       field: "status",
@@ -418,9 +381,14 @@ const SalesView = ({
       )
       .map((item: any) => ({
         id: item?.id,
-        treatment: item?.treatment?.name,
-        category: item?.treatment?.problem?.sector?.name,
-        problem: item?.treatment?.problem?.name,
+        treatment: item?.name,
+        description: item?.description,
+        category: item?.problem?.sector?.name,
+        problem: item?.problem?.name,
+        problemId: item?.problemId,
+        imageUrl1: item?.imageUrl1,
+        imageUrl2: item?.imageUrl2,
+        imageUrl3: item?.imageUrl3,
         date: item?.createdAt,
         user: item?.nameOne + " ",
         status: item?.status ==2 ? "Approved" : "Pending",
@@ -430,9 +398,9 @@ const SalesView = ({
   const rowSolution: GridRowsProp = solutions?.map((item: any) => {
     return {
       id: item?.id,
-      treatment: item?.treatment?.name,
-      category: item?.treatment?.problem?.sector?.name,
-      problem: item?.treatment?.problem?.name,
+      treatment: item?.name,
+      category: item?.problem?.sector?.name,
+      problem: item?.problem?.name,
       date: item?.createdAt,
       user: item?.nameOne + " ",
       status: item?.status == 1 ? "Pending" : "Approved",

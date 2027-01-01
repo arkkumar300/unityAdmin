@@ -40,7 +40,7 @@ const SalesDetail = () => {
     const handleApprove = async () => {
     // You would send a PUT request here to approve treatment
     console.log(id,token)
-      const data = await axios.put(`${url}/farmer/${id}`, {
+      const data = await axios.put(`${url}/approved/${id}`, {
         headers: {
           "Content-Type": "application/json",
           "authtoken":`${token}`
