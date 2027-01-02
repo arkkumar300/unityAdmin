@@ -174,7 +174,7 @@ const CustomersView = ({
         variant="outlined"
       >
         <DataGrid
-          rows={rowss}
+          rows={rows}
           columns={columns}
           rowsPerPageOptions={[5, 10, 20]}
           onCellClick={handleCellClick}
